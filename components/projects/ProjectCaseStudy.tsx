@@ -15,6 +15,9 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
   const copy = projectsContent[language][project.slug];
   const labels = caseLabels[language];
   const demo = projectDemo(project, language);
+  const coverText = project.cover?.id
+    ? copy.images?.[project.cover.id]
+    : undefined;
   const next =
     projects[
       (projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length
@@ -82,16 +85,14 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           width={project.cover.width}
           height={project.cover.height}
           eager
+          description={coverText?.description}
           caption={
-            project.slug === "obsidian-library"
+            coverText?.caption ??
+            (project.slug === "obsidian-library"
               ? language === "es"
                 ? "Página de presentación · Captura de la demo publicada."
                 : "Landing page · Screenshot of the live demo."
-              : project.slug === "la-central"
-                ? language === "es"
-                  ? "Punto de venta · Datos de demostración. Venta por gramos y por presentación."
-                  : "Point of sale · Demonstration data. Weighted products and pack pricing."
-                : `${project.name} · ${labels.screen}`
+              : `${project.name} · ${labels.screen}`)
           }
         />
       ) : (
@@ -112,7 +113,14 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           <dt className="eyebrow mb-2 text-muted-foreground">
             {labels.status}
           </dt>
-          <dd className="text-sm leading-relaxed">{copy.status}</dd>
+          <dd className="text-sm leading-relaxed">
+            {copy.status}
+            {copy.statusNote && (
+              <span className="mt-2 block max-w-md text-muted-foreground">
+                {copy.statusNote}
+              </span>
+            )}
+          </dd>
         </div>
         <div>
           <dt className="eyebrow mb-2 text-muted-foreground">{labels.year}</dt>
@@ -155,23 +163,38 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           ))}
         </div>
       </section>
-      {project.slug === "la-central" && (
+      {project.gallery && copy.images && (
         <div className="mb-16">
-          <ProjectImage
-            src="/projects/la-central-purchasing.png"
-            alt={
-              language === "es"
-                ? "Pedido a proveedor en La Central con productos y costos"
-                : "Supplier order in La Central with products and costs"
-            }
-            width={1366}
-            height={900}
-            caption={
-              language === "es"
-                ? "Compras · Preparación de un pedido a proveedor con datos de demostración."
-                : "Purchasing · Preparing a supplier order with demonstration data."
-            }
-          />
+          {copy.galleryNote && (
+            <p className="eyebrow mb-5 text-muted-foreground">
+              {copy.galleryNote}
+            </p>
+          )}
+          <div className="grid gap-8 md:grid-cols-2">
+            {project.gallery.map((shot, index) => {
+              const text = copy.images?.[shot.id];
+              if (!text) return null;
+              const wide = index === 0;
+              return (
+                <div key={shot.id} className={wide ? "md:col-span-2" : ""}>
+                  <ProjectImage
+                    src={shot.src}
+                    alt={text.alt}
+                    width={shot.width}
+                    height={shot.height}
+                    full={shot.full}
+                    description={text.description}
+                    caption={text.caption}
+                    sizes={
+                      wide
+                        ? "(max-width: 768px) 92vw, 1120px"
+                        : "(max-width: 768px) 92vw, 560px"
+                    }
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
       <section className="border-y border-border py-10">
