@@ -6,10 +6,24 @@ export type ProjectSlug =
   | "obsidian-library"
   | "selvatica";
 
-export interface ProjectCover {
+export interface ProjectImageFile {
   src: string;
   width: number;
   height: number;
+}
+
+export interface ProjectCover extends ProjectImageFile {
+  // Key of the cover's caption and long description in the project's
+  // `images` text (lib/i18n/projects.content.ts), when it has them.
+  id?: string;
+}
+
+// A screenshot in the case study gallery. Its alt text, long description and
+// caption live in the project's `images` text under the same id.
+export interface ProjectShot extends ProjectImageFile {
+  id: string;
+  // Uncropped version opened when the image is enlarged.
+  full?: ProjectImageFile;
 }
 
 export interface Project {
@@ -24,6 +38,8 @@ export interface Project {
   // Missing while the screenshot is pending: the image slot then shows a
   // placeholder in development and is left out in production.
   cover?: ProjectCover;
+  // Screenshots shown together after the design decisions.
+  gallery?: ProjectShot[];
   stack: string[];
   // One URL, or one per site language when the demo is localized.
   demo?: string | Record<Language, string>;
@@ -66,8 +82,55 @@ export const projects: Project[] = [
     color: "#91c6a4",
     surface: "#142019",
     tier: "featured",
-    cover: { src: "/projects/la-central-pos.png", width: 1366, height: 900 },
-    stack: ["React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Docker"],
+    // Screenshots from a demo database; see the PR that added them.
+    cover: {
+      id: "01-pos-carrito",
+      src: "/projects/la-central-01-pos-carrito.png",
+      width: 2732,
+      height: 1536,
+    },
+    gallery: [
+      {
+        id: "02-pos-venta-por-peso",
+        src: "/projects/la-central-02-pos-venta-por-peso.png",
+        width: 2732,
+        height: 1536,
+      },
+      {
+        id: "03-importar-facturas-16x9",
+        src: "/projects/la-central-03-importar-facturas-16x9.png",
+        width: 2732,
+        height: 1536,
+        full: {
+          src: "/projects/la-central-03-importar-facturas.png",
+          width: 3672,
+          height: 3008,
+        },
+      },
+      {
+        id: "04-bitacora-16x9",
+        src: "/projects/la-central-04-bitacora-16x9.png",
+        width: 2732,
+        height: 1536,
+        full: {
+          src: "/projects/la-central-04-bitacora.png",
+          width: 2732,
+          height: 4010,
+        },
+      },
+    ],
+    stack: [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Docker",
+      "Socket.IO",
+      "Playwright",
+      "GitHub Actions",
+      "Caddy",
+    ],
     repositories: [],
   },
   {

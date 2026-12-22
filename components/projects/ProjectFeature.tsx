@@ -123,7 +123,7 @@ export function ProjectFeature({ slug }: { slug: ProjectSlug }) {
                 </span>
                 <p className="mt-2 text-lg">NestJS + PostgreSQL</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Docker Compose · Nginx
+                  Docker Compose · Caddy
                 </p>
               </div>
               <div

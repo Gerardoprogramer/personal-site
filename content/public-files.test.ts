@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cvFiles, cvHref } from "./portfolio";
 import { projects } from "./projects";
+import { projectsContent } from "@/lib/i18n/projects.content";
 import { defaultOgImage } from "@/lib/seo";
 
 // Every file under public/ that the content or the components point to must
@@ -44,6 +45,34 @@ describe("project covers (content/projects.ts)", () => {
   );
 });
 
+describe("gallery images (content/projects.ts)", () => {
+  const shots = projects.flatMap((project) =>
+    (project.gallery ?? []).flatMap((shot) => [
+      [project.slug, shot.src, shot] as const,
+      ...(shot.full ? [[project.slug, shot.full.src, shot.full] as const] : []),
+    ]),
+  );
+
+  it.each(shots)("%s: %s exists with the declared size", (_slug, src, file) => {
+    const path = publicPath(src);
+    expect(existsSync(path), src).toBe(true);
+    expect(pngSize(path)).toEqual({ width: file.width, height: file.height });
+  });
+
+  it.each(["es", "en"] as const)(
+    "every gallery image and cover id has its %s text",
+    (lang) => {
+      const missing = projects.flatMap((project) =>
+        [project.cover?.id, ...(project.gallery ?? []).map((s) => s.id)]
+          .filter((id): id is string => Boolean(id))
+          .filter((id) => !projectsContent[lang][project.slug].images?.[id])
+          .map((id) => `${project.slug}/${id}`),
+      );
+      expect(missing).toEqual([]);
+    },
+  );
+});
+
 describe("images named in the case study components", () => {
   const components = [
     "components/projects/ProjectFeature.tsx",
@@ -52,7 +81,6 @@ describe("images named in the case study components", () => {
 
   it("finds the images these components use", () => {
     expect(components.flatMap(imagePathsIn).sort()).toEqual([
-      "/projects/la-central-purchasing.png",
       "/projects/selvatica-experiences.png",
       "/projects/selvatica-mobile.png",
     ]);

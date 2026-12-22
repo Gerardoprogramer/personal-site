@@ -1,6 +1,13 @@
 import type { ProjectSlug } from "@/content/projects";
 import type { Language } from "./context";
 
+export interface ImageText {
+  alt: string;
+  // Long description, read by screen readers and shown when enlarged.
+  description: string;
+  caption: string;
+}
+
 export interface ProjectContent {
   category: string;
   // Appended to "NN / Name" on the home card when set.
@@ -10,8 +17,15 @@ export interface ProjectContent {
   introduction: string;
   role?: string;
   status: string;
+  // Sentence shown under the status.
+  statusNote?: string;
   // Required once the project has a cover image.
   coverAlt?: string;
+  // Text of the cover and gallery images, keyed by the image id in
+  // content/projects.ts.
+  images?: Record<string, ImageText>;
+  // Shown once next to the gallery.
+  galleryNote?: string;
   challenge?: string;
   challengeBody: string;
   decisions: { title: string; body: string }[];
@@ -81,6 +95,62 @@ export const caseLabels = {
     close: "Close image",
     selected: "Selected projects",
     view: "View project",
+  },
+};
+
+// La Central screenshots, from a demo database. Text from the image list
+// delivered with them.
+const LA_CENTRAL_IMAGES_ES: Record<string, ImageText> = {
+  "01-pos-carrito": {
+    alt: "Punto de venta con un carrito de cuatro líneas (salchichón por peso, huevos, pasta y aceite), un total a cobrar de ₡7 884, pago en efectivo y cliente Contado.",
+    description:
+      "Pantalla de punto de venta con un carrito de cuatro líneas: 452 g de salchichón a ₡4 500 el kilo (₡2 034), un cartón de 15 huevos, dos paquetes de pasta espagueti y un aceite vegetal. A la derecha, el total a cobrar de ₡7 884, el medio de pago Efectivo seleccionado y el cliente Contado.",
+    caption: "Punto de venta · Datos de demostración",
+  },
+  "02-pos-venta-por-peso": {
+    alt: "Ventana «Indicar peso» del salchichón: el cliente pide ₡2 000, el sistema sugiere cortar unos 444 g y cobra el peso real de la balanza, 0,452 kg, por ₡2 034.",
+    description:
+      "Ventana «Indicar peso» del salchichón a ₡4 500 el kilo: el cliente pide ₡2 000, el sistema indica «Peso aproximado a cortar: 444 g», y el peso de la balanza, 0,452 kg, ya está escrito, con un importe de ₡2 034.",
+    caption: "Venta por peso · Monto pedido y peso real de la balanza",
+  },
+  "03-importar-facturas-16x9": {
+    alt: "Tabla de equivalencias de una factura XML en vista previa: tres filas con código del proveedor, factor, unidades que entran, costo por unidad y precio, con una nota y un aviso sobre el factor.",
+    description:
+      "Recorte 16:9 de la tabla de equivalencias de la vista previa de una factura XML de Distribuidora Demo, S.A., sin confirmar, desde la cabecera de la tabla. Muestra tres filas con origen «Sugerida»: la galleta, en fracción de caja, indica «Cantidad XML 0,4 × factor 15 = 6 unidades que entran»; el jugo lleva una nota informativa sobre el factor y el refresco, un aviso «Revisar». Cada fila muestra el nombre, la unidad, el factor, el costo por unidad, el precio calculado y el precio de la caja.",
+    caption: "Importar facturas · Unidades que entran por fila",
+  },
+  "04-bitacora-16x9": {
+    alt: "Bitácora con filtros por usuario, categoría, fechas y «Solo delicado», y las cinco acciones más recientes, desde «Carlos Mora cambió el precio de Huevo de ₡100 a ₡110».",
+    description:
+      "Recorte 16:9 de la bitácora: filtros por usuario, categoría, fechas y «Solo delicado», y las cinco acciones más recientes escritas como frases: «Carlos Mora cambió el precio de Huevo de ₡100 a ₡110», apertura de Caja 1 con ₡50 000, cambio del PIN de Luis Supervisor, cierre de Caja 1 por Ana Cajera con un faltante de ₡500 autorizado por Luis, y la anulación de la venta #1. Las tres últimas llevan la marca «Delicado».",
+    caption: "Bitácora · Lo más reciente",
+  },
+};
+
+const LA_CENTRAL_IMAGES_EN: Record<string, ImageText> = {
+  "01-pos-carrito": {
+    alt: "Point-of-sale screen with a four-line cart (salami sold by weight, eggs, spaghetti and oil), a ₡7,884 total, cash selected as the payment method and a walk-in customer.",
+    description:
+      "Point-of-sale screen with a four-line cart: 452 g of salami at ₡4,500 per kilo (₡2,034), one carton of 15 eggs, two packs of spaghetti and one bottle of vegetable oil. On the right, the ₡7,884 total, Cash selected as the payment method and the walk-in (Contado) customer.",
+    caption: "Point of sale · Demo data",
+  },
+  "02-pos-venta-por-peso": {
+    alt: "Weight dialog for salami: the customer asks for ₡2,000, the system suggests cutting about 444 g and charges the actual scale weight, 0.452 kg, for ₡2,034.",
+    description:
+      "“Indicar peso” (enter weight) dialog for salami at ₡4,500 per kilo: the customer asks for ₡2,000, the system shows an approximate weight to cut of 444 g, and the scale weight of 0.452 kg is already entered, for a charge of ₡2,034.",
+    caption: "Sale by weight · Requested amount and actual scale weight",
+  },
+  "03-importar-facturas-16x9": {
+    alt: "Equivalence table of an XML invoice in preview: three rows with supplier code, factor, units entering stock, cost per unit and price, plus a note and a warning about the factor.",
+    description:
+      "16:9 crop of the equivalence table in the preview of an XML invoice from Distribuidora Demo, S.A., not yet confirmed, starting at the table header. It shows three suggested rows: the biscuits, in a fraction of a case, read “XML quantity 0.4 × factor 15 = 6 units entering stock”; the juice carries an informational note on the factor and the soft drink a warning to review it. Each row shows the name, unit, factor, cost per unit, calculated price and case price.",
+    caption: "Invoice import · Units entering stock per row",
+  },
+  "04-bitacora-16x9": {
+    alt: "Audit log with filters for user, category, dates and “Sensitive only”, and the five latest actions, starting with “Carlos Mora changed the price of Huevo (eggs) from ₡100 to ₡110”.",
+    description:
+      "16:9 crop of the audit log: filters for user, category, dates and “Sensitive only”, and the five latest actions written as sentences: Carlos Mora changing the price of Huevo (eggs) from ₡100 to ₡110, opening register 1 with ₡50,000, changing a supervisor's PIN, a cashier closing register 1 with a ₡500 shortage authorized by the supervisor, and voiding sale #1. The last three carry the “Sensitive” flag.",
+    caption: "Audit log · Latest actions",
   },
 };
 
@@ -206,11 +276,14 @@ export const projectsContent: Record<
         "Ventas, inventario, caja, compras y fiado en una instalación local compartida por varias cajas.",
       headline: "Software a la medida de un negocio real.",
       introduction:
-        "Desarrollé La Central para reunir la operación de un minisúper en Costa Rica en un sistema adaptado a su forma de trabajar. Me encargué de la interfaz, el backend, la base de datos y el despliegue local, además de las herramientas de respaldo y recuperación.",
+        "Construí La Central, un ERP y punto de venta para un minisúper de Costa Rica, que hoy está en pruebas con datos de operación reales. Me encargué de la interfaz, el backend, la base de datos, el despliegue en red local y las herramientas de respaldo y recuperación. Una venta puede mezclar productos por peso, por unidad y por cartón, en efectivo o fiado, y cada una actualiza el inventario, la caja y la deuda del cliente. Una PC corre la aplicación y la base de datos; las demás cajas entran por el navegador y reciben el stock en tiempo real por Socket.IO.",
       role: "Desarrollo integral: interfaz, backend, datos, despliegue y respaldos.",
-      status: "Desarrollo completado · Pendiente de puesta en marcha",
-      coverAlt:
-        "Punto de venta de La Central con una venta por gramos y precio automático por cartón de huevos",
+      status: "En pruebas con datos reales · Pendiente de puesta en marcha",
+      statusNote:
+        "El desarrollo está completo y en pruebas con datos de operación reales; la puesta en marcha en el negocio depende de conseguir y configurar el equipo, incluida la impresora.",
+      coverAlt: LA_CENTRAL_IMAGES_ES["01-pos-carrito"].alt,
+      images: LA_CENTRAL_IMAGES_ES,
+      galleryNote: "Interfaz en español",
       challenge: "Cada venta mueve más que el inventario.",
       challengeBody:
         "Un cobro puede combinar productos por peso, unidades, paquetes, efectivo y fiado. Afecta las existencias, la caja y la deuda del cliente, mientras otro cajero trabaja con los mismos datos. El sistema debe mantener esas operaciones coherentes, incluso ante reintentos y acciones simultáneas.",
@@ -235,16 +308,28 @@ export const projectsContent: Record<
           title: "Preparar también la recuperación",
           body: "El despliegue incluye respaldos, restauración de comprobación en un contenedor independiente y controles de integridad. Las compras parciales, devoluciones y créditos a proveedores mantienen sus propios saldos e historial.",
         },
+        {
+          title: "Facturas de compra desde XML",
+          body: "Las facturas electrónicas de los proveedores (v4.4) se importan con vista previa, confirmación con PIN de supervisor, protección contra duplicados y memoria de equivalencias por proveedor. Cuando una factura trae cantidades en fracciones de caja, el panel muestra cuántas unidades entran y avisa si el factor no cuadra.",
+        },
+        {
+          title: "Venta por peso real",
+          body: "El cajero indica el monto que pide el cliente, el sistema calcula el peso aproximado a cortar y se cobra el peso que marca la balanza, así el inventario y el cobro coinciden.",
+        },
+        {
+          title: "Una bitácora que se entiende",
+          body: "Cada acción se muestra como una frase («cambió el precio de Huevo de ₡100 a ₡110»), con filtros por categoría y marcas en lo delicado. La tabla es de solo inserción.",
+        },
       ],
       evidence: [
-        { value: "53", label: "pruebas documentadas" },
-        { value: "4", label: "formatos de comprobante verificados en PDF" },
-        { value: "LAN", label: "instalación compartida en la red del local" },
+        { value: "900+", label: "pruebas automáticas" },
+        { value: "4", label: "formatos de ticket verificados en PDF" },
+        { value: "LAN", label: "red local con HTTPS interno, documentada" },
       ],
       evidenceNote:
-        "Verificación del 14 al 16 de septiembre de 2026: 15 pruebas unitarias, 33 de integración y 5 recorridos de navegador aprobados. Durante varios días de operación simulada se corrigieron errores y se comprobaron de nuevo los flujos. También se documentó la recuperación de respaldos.",
+        "Más de 900 pruebas automáticas (unitarias, de integración y en navegador real con Playwright). Cada cambio pasa por lint, verificación de tipos y pruebas en CI, y por un análisis de secretos, antes de fusionarse; las dependencias se auditan de forma automática. El sistema incluye respaldos cifrados cada hora, copia externa y una restauración de prueba semanal.",
       scope:
-        "Desarrollo terminado y validado en pruebas. La puesta en marcha depende de adquirir y configurar los equipos del local, incluida la impresora. El sistema registra medios de pago; no procesa tarjetas ni SINPE. Los comprobantes no tienen conexión con Hacienda. Las capturas utilizan datos de demostración.",
+        "Lee facturas electrónicas de compra, pero no emite comprobantes ni se conecta con Hacienda. Registra tarjeta y SINPE como medios de pago, pero no integra pasarelas de cobro. Las capturas usan datos de demostración.",
       closing:
         "El trabajo abarca la venta que ve el cajero y los datos, las excepciones y la recuperación que sostienen la operación.",
     },
@@ -415,11 +500,14 @@ export const projectsContent: Record<
         "Sales, inventory, cash management, purchasing and customer credit in one local installation shared by multiple registers.",
       headline: "Software shaped around a real business.",
       introduction:
-        "I developed La Central to bring the operations of a grocery store in Costa Rica into a system tailored to how it works. I built the interface, backend, database and local deployment, together with backup and recovery tools.",
+        "I built La Central, an ERP and point-of-sale system for a minimarket in Costa Rica, which is now being tested with real operating data. I handled the interface, backend, database, local-network deployment, and the backup and recovery tools. A single sale can mix weighed products, units and cartons, paid in cash or on credit, and each one updates inventory, the cash register and the customer’s balance. One PC runs the application and the database; the other registers connect through the browser and receive stock updates in real time via Socket.IO.",
       role: "Complete development: interface, backend, data, deployment and backups.",
-      status: "Development completed · Awaiting installation",
-      coverAlt:
-        "La Central point of sale with a weighted product and automatic egg carton pricing",
+      status: "Testing with real data · Go-live pending",
+      statusNote:
+        "Development is complete and under test with real operating data; go-live at the store depends on acquiring and configuring the equipment, including the printer.",
+      coverAlt: LA_CENTRAL_IMAGES_EN["01-pos-carrito"].alt,
+      images: LA_CENTRAL_IMAGES_EN,
+      galleryNote: "Interface in Spanish",
       challenge: "Every sale affects more than inventory.",
       challengeBody:
         "A checkout can combine weighted products, units, packs, cash and customer credit. It affects stock, cash and the customer’s balance while another cashier works with the same data. Those operations need to remain consistent through retries and concurrent actions.",
@@ -444,16 +532,28 @@ export const projectsContent: Record<
           title: "Prepare for recovery too",
           body: "Deployment includes backups, restore checks in an independent container and integrity checks. Partial deliveries, returns and supplier credits maintain their own balances and history.",
         },
+        {
+          title: "Purchase invoices from XML",
+          body: "Supplier e-invoices (v4.4) are imported with a preview, supervisor-PIN confirmation, duplicate protection and a per-supplier memory of equivalences. When an invoice quantity comes in fractions of a case, the panel shows how many units actually enter stock and warns when the conversion factor doesn’t add up.",
+        },
+        {
+          title: "Selling by real weight",
+          body: "The cashier enters the amount the customer asks for, the system estimates the weight to cut, and the sale is charged at the weight shown on the scale, so inventory and charge match.",
+        },
+        {
+          title: "An audit log that makes sense",
+          body: "Every action is shown as a plain sentence (“changed the price of Huevo from ₡100 to ₡110”), with category filters and flags on sensitive actions. The table is append-only.",
+        },
       ],
       evidence: [
-        { value: "53", label: "documented tests" },
-        { value: "4", label: "receipt formats verified as PDFs" },
-        { value: "LAN", label: "shared installation on the store network" },
+        { value: "900+", label: "automated tests" },
+        { value: "4", label: "receipt formats verified as PDF" },
+        { value: "LAN", label: "local network with internal HTTPS, documented" },
       ],
       evidenceNote:
-        "September 14–16, 2026 verification: 15 unit tests, 33 integration tests and 5 browser journeys passed. Errors found during several days of simulated operation were corrected and the flows checked again. Backup recovery was also documented.",
+        "More than 900 automated tests (unit, integration and real-browser tests with Playwright). Every change goes through lint, type checks and tests in CI, plus secret scanning, before merging; dependencies are audited automatically. The system includes hourly encrypted backups, an off-site copy and a weekly test restore.",
       scope:
-        "Development completed and validated in testing. Launch awaits purchase and configuration of the store’s equipment, including the printer. Payment methods are recorded; cards and SINPE are not processed. Receipts have no Hacienda integration. Screenshots use demonstration data.",
+        "Reads electronic purchase invoices, but does not issue receipts or connect to Hacienda (the Costa Rican tax authority). Card and SINPE are recorded as payment methods, but no payment gateway is integrated. Screenshots use demo data.",
       closing:
         "The work covers the sale a cashier sees and the data, exceptions and recovery that support the operation.",
     },
