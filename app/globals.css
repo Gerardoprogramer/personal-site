@@ -605,6 +605,270 @@ html:has(.cookie-banner) {
   }
 }
 
+/* Home hero (components/sections/Hero.tsx and HeroProjects.tsx). */
+.hero {
+  padding-top: 5.75rem;
+  padding-bottom: 3rem;
+}
+.hero-eyebrow {
+  margin-bottom: 1rem;
+}
+/* 40px on a 390px phone, so the English headline keeps three lines. */
+.hero-title {
+  font-size: clamp(2.5rem, 5.3vw + 0.6rem, 4.75rem);
+}
+.hero-quick {
+  margin-top: 1rem;
+}
+@media (min-width: 640px) {
+  .hero {
+    padding-top: 9rem;
+  }
+  .hero-eyebrow {
+    margin-bottom: 1.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    padding-top: 9.5rem;
+  }
+  .hero-title {
+    font-size: clamp(2.6rem, 4.4vw, 4rem);
+  }
+}
+
+/* Small screens: three phone screens in a fan, Libra in front. */
+.hero-fan {
+  --fan-scale: 0.92;
+  margin-top: 1rem;
+}
+.hero-fan__screens {
+  position: relative;
+  height: calc(16.75rem * var(--fan-scale));
+}
+.hero-fan__screen {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.55);
+}
+.hero-fan__screen[data-frame="phone"] {
+  border: calc(5px * var(--fan-scale)) solid #07080c;
+  border-radius: calc(1.25rem * var(--fan-scale));
+  outline: 1px solid rgb(255 255 255 / 0.14);
+}
+/* No phone view: a crop of the desktop screen, without a phone frame. */
+.hero-fan__screen[data-frame="crop"] {
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: calc(0.875rem * var(--fan-scale));
+}
+.hero-fan__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.hero-fan__screen[data-position="center"] {
+  left: 50%;
+  z-index: 3;
+  width: calc(7.5rem * var(--fan-scale));
+  height: calc(16.25rem * var(--fan-scale));
+  transform: translateX(-50%);
+}
+.hero-fan__screen[data-position="left"],
+.hero-fan__screen[data-position="right"] {
+  width: calc(6.5rem * var(--fan-scale));
+  height: calc(14rem * var(--fan-scale));
+}
+.hero-fan__screen[data-position="left"] {
+  left: calc(50% - 7.6rem * var(--fan-scale));
+  z-index: 1;
+  transform: rotate(-9deg);
+  transform-origin: bottom right;
+}
+.hero-fan__screen[data-position="right"] {
+  right: calc(50% - 7.6rem * var(--fan-scale));
+  z-index: 2;
+  transform: rotate(9deg);
+  transform-origin: bottom left;
+}
+/* The three names share one colour, so they have the same contrast. */
+/* Above the screens, whose shadows would otherwise dim the names. */
+.hero-fan__names {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  margin-top: 0.25rem;
+}
+.hero-fan__name {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-foreground);
+}
+.hero-fan__name:hover {
+  color: var(--color-accent);
+}
+/* Short phones (360×640): a smaller headline and tighter gaps, so the screens
+   and Libra's name show without scrolling. */
+@media (max-width: 1023.98px) and (max-height: 720px) {
+  .hero {
+    padding-top: 4.75rem;
+    padding-bottom: 2rem;
+  }
+  .hero-eyebrow {
+    margin-bottom: 0.625rem;
+    row-gap: 0.125rem;
+  }
+  .hero-title {
+    font-size: 2.25rem;
+  }
+  .hero-quick {
+    margin-top: 0.75rem;
+  }
+  .hero-fan {
+    --fan-scale: 0.62;
+    margin-top: 0.5rem;
+  }
+  .hero-fan__names {
+    margin-top: -0.375rem;
+  }
+}
+
+/* Desktop: the three covers overlap in the right column. Sizes are in cqw, a
+   share of the column's width, so the composition keeps its shape. */
+.hero-showcase-wrap {
+  container-type: inline-size;
+}
+.hero-showcase {
+  --lab: 3rem;
+  position: relative;
+  height: calc(2 * var(--lab) + 82.25cqw);
+}
+.hero-shot {
+  position: absolute;
+}
+.hero-shot[data-project="libra"] {
+  top: calc(var(--lab) + 17cqw);
+  left: 0;
+  z-index: 2;
+  width: 76cqw;
+}
+/* Sits on Libra's top edge, above its phone. */
+.hero-shot[data-project="obsidian-library"] {
+  top: 0;
+  right: 0;
+  z-index: 3;
+  width: 40cqw;
+}
+/* Sits on Libra's bottom edge, below its phone. */
+.hero-shot[data-project="la-central"] {
+  top: calc(var(--lab) + 58.5cqw);
+  right: 0;
+  z-index: 3;
+  width: 38cqw;
+}
+.hero-shot:hover,
+.hero-shot:focus-within {
+  z-index: 10;
+}
+.hero-shot__link {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.75rem;
+}
+.hero-shot[data-project="obsidian-library"] .hero-shot__link {
+  flex-direction: column-reverse;
+}
+.hero-shot__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+.hero-shot__frame {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 200ms;
+}
+.hero-shot__frame picture {
+  display: block;
+  height: 100%;
+}
+.hero-shot__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.hero-shot__link:hover .hero-shot__frame,
+.hero-shot__link:focus-visible .hero-shot__frame {
+  border-color: rgb(255 255 255 / 0.35);
+}
+.hero-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-top: 0.625rem;
+}
+.hero-shot[data-project="libra"] .hero-label {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.75rem;
+  max-width: 52cqw;
+}
+.hero-shot[data-project="obsidian-library"] .hero-label {
+  height: calc(var(--lab) - 0.625rem);
+  justify-content: flex-end;
+  margin: 0 0 0.625rem;
+}
+.hero-label__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.hero-label__tagline {
+  font-size: 0.8125rem;
+  color: var(--color-muted-foreground);
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+/* A soft entrance and a lift on hover, only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-shot {
+    animation: hero-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 90ms + 60ms);
+  }
+  .hero-fan__screens {
+    animation: hero-rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
+  }
+  .hero-shot__link:hover .hero-shot__frame,
+  .hero-shot__link:focus-visible .hero-shot__frame {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

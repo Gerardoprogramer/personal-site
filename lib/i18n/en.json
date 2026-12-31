@@ -156,7 +156,8 @@
     "talk": "Get in touch",
     "availability": "Open to roles and projects",
     "proof": "3 deployed projects · Libra: 700+ automated tests in CI",
-    "cvLabel": "View résumé (PDF, opens in a new tab)"
+    "cvLabel": "View résumé (PDF, opens in a new tab)",
+    "projectsLabel": "Featured projects"
   },
   "projectsSection": {
     "title": "Three products. Three different problems.",
