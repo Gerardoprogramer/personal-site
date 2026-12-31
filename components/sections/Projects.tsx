@@ -133,51 +133,85 @@ export function Projects() {
           <h3 className="eyebrow mb-6 text-muted-foreground">
             {t.projectsSection.explorations}
           </h3>
-          <ul className="grid gap-6">
+          <ul className="grid gap-10">
             {explorationProjects.map((project) => {
               const copy = projectsContent[language][project.slug];
               return (
                 <li key={project.slug}>
+                  {/* The whole card is one link: the three images, the name
+                      and the summary. Only the cover carries alt text; the
+                      phone and the detail are decorative next to it. */}
                   <Link
                     href={href({ page: "project", slug: project.slug })}
-                    className="group grid items-center gap-5 sm:grid-cols-[minmax(0,14rem)_1fr]"
+                    className="group block rounded-xl"
                   >
-                    {project.cover && (
-                      <div
-                        className="overflow-hidden rounded-lg border border-white/10"
-                        style={{ backgroundColor: project.surface }}
-                      >
-                        <Image
-                          src={coverSrc(project.cover, language)}
-                          alt={copy.coverAlt ?? project.name}
-                          width={project.cover.width}
-                          height={project.cover.height}
-                          loading="lazy"
-                          sizes="(max-width: 640px) 90vw, 224px"
-                          className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
-                        />
+                    <div
+                      className="rounded-xl border border-white/10 p-4 sm:p-7"
+                      style={{ backgroundColor: project.surface }}
+                    >
+                      <div className="grid grid-cols-2 gap-3 md:grid-cols-[2.1fr_0.62fr_0.95fr] md:gap-4">
+                        {project.cover && (
+                          <div className="relative col-span-2 aspect-[1.44/1] overflow-hidden rounded-lg border border-white/10 md:col-span-1">
+                            <Image
+                              src={coverSrc(project.cover, language)}
+                              alt={copy.coverAlt ?? project.name}
+                              fill
+                              sizes="(max-width: 767px) calc(100vw - 4.5rem), (max-width: 1279px) 55vw, 600px"
+                              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                            />
+                          </div>
+                        )}
+                        {project.phone && (
+                          <div className="relative aspect-[0.79] overflow-hidden rounded-xl border-4 border-[#07080c] outline outline-1 outline-white/15 md:aspect-auto md:rounded-2xl">
+                            <Image
+                              src={coverSrc(project.phone, language)}
+                              alt=""
+                              fill
+                              sizes="(max-width: 767px) calc(50vw - 2.75rem), 180px"
+                              className="object-cover object-[center_45%] md:object-top"
+                            />
+                          </div>
+                        )}
+                        {project.detail && (
+                          <div className="relative aspect-[0.79] overflow-hidden rounded-lg border border-white/10 md:aspect-auto">
+                            <Image
+                              src={coverSrc(project.detail, language)}
+                              alt=""
+                              fill
+                              sizes="(max-width: 767px) calc(50vw - 2.75rem), 280px"
+                              className="object-cover"
+                            />
+                          </div>
+                        )}
                       </div>
-                    )}
-                    <div className="min-w-0">
-                      <p className="meta mb-2">
-                        {copy.category}
-                      </p>
-                      <p className="font-display text-2xl tracking-tight">
-                        {project.name}
-                      </p>
-                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                        {copy.summary}
-                      </p>
-                      <span
-                        className="mt-3 inline-flex min-h-8 items-center gap-2 text-xs"
-                        style={{ color: project.color }}
-                      >
-                        {labels.view}
-                        <FiArrowUpRight
-                          aria-hidden="true"
-                          className="size-4 shrink-0"
-                        />
-                      </span>
+                    </div>
+                    <div className="pt-6 md:grid md:grid-cols-2 md:gap-10">
+                      <div>
+                        <p className="meta mb-2">{copy.category}</p>
+                        <p className="font-display text-3xl tracking-tight sm:text-4xl">
+                          {project.name}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:mt-1 md:text-base">
+                          {copy.summary}
+                        </p>
+                        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                          <span className="text-muted-foreground">
+                            {project.stack.join(" · ")}
+                          </span>
+                          <span
+                            className="inline-flex min-h-8 items-center gap-2"
+                            style={{ color: project.color }}
+                          >
+                            {labels.view}
+                            <FiArrowUpRight
+                              aria-hidden="true"
+                              className="size-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                            />
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </Link>
                 </li>
