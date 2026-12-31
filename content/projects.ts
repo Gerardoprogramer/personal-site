@@ -45,10 +45,14 @@ export interface Project {
   // Missing while the screenshot is pending: the image slot then shows a
   // placeholder in development and is left out in production.
   cover?: ProjectCover;
-  // Phone screenshot for the home hero on small screens. Missing when the
-  // project has no phone view: the hero then crops the cover, without a phone
-  // frame, so it does not pass a desktop screen off as a phone one.
+  // Phone screenshot: in the home hero on small screens (featured projects)
+  // and in the Explorations card. Missing when the project has no phone view:
+  // the hero then crops the cover, without a phone frame, so it does not pass
+  // a desktop screen off as a phone one.
   phone?: ProjectCover;
+  // A third image for the Explorations card on the home page, beside the cover
+  // and the phone screenshot.
+  detail?: ProjectCover;
   // Screenshots shown together after the design decisions.
   gallery?: ProjectShot[];
   stack: string[];
@@ -200,7 +204,13 @@ export const projects: Project[] = [
     color: "#c7c59b",
     surface: "#1b211c",
     tier: "exploration",
-    cover: { src: "/projects/selvatica-cover.png", width: 1440, height: 1000 },
+    // Captured from the live demo at 2x without its scrollbar. The demo is in
+    // Spanish only, so both site languages use the same files.
+    cover: { src: "/projects/selvatica-cover.jpg", width: 2880, height: 2000 },
+    phone: { src: "/projects/selvatica-mobile.jpg", width: 780, height: 1688 },
+    // The hot spring photo from the demo's experiences section, cropped from
+    // its 1600×1000 original so it stays sharp.
+    detail: { src: "/projects/selvatica-agua.jpg", width: 820, height: 1000 },
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
     demo: "https://selvatica.gerardomartinez.dev",
     repositories: [

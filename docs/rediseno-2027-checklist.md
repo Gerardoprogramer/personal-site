@@ -42,6 +42,8 @@ Lighthouse 13.6.0, móvil (simulate), `next start` local, n = 5. Mediana [mín�
 
 **Medición tras la F3 (hero, 2026-12-31):** Lighthouse móvil, 5 pasadas, mediana: `/es` 913 ms [911–921], `/en` 911 ms [909–947]. Escritorio (`--preset=desktop`): `/es` 255 ms [250–262], `/en` 252 ms [250–254]. El elemento LCP es el titular en móvil y en escritorio; en móvil la composición de escritorio recibe un GIF de 1×1 y no descarga sus portadas. Con la G del hero recuperada: móvil `/es` 917 ms [914–926], `/en` 945 ms [912–1689, una pasada atípica]; escritorio `/es` 252 ms [251–255]. El elemento LCP vuelve a ser la G (`div.section-letter > span`), como antes del rediseño.
 
+**Medición tras la F5 (Selvática, 2026-12-31):** Lighthouse, 5 pasadas, mediana. `/es` móvil 913 ms [911–915], escritorio 250 ms [250–258]: no cambia, porque la tarjeta de Exploraciones está bajo el pliegue y sus tres imágenes son diferidas. `/es/proyectos/selvatica` móvil 3417 ms [3308–3569] frente a 3382 ms [3368–3584] en portfolio-2027 medido en la misma máquina: los rangos se solapan. Sigue pendiente, como en la F4.
+
 Hoy el LCP de `/es` es texto. Si el hero muestra imágenes de proyectos, el LCP pasará a ser una imagen.
 
 ### Texto pequeño
