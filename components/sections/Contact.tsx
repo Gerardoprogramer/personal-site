@@ -81,7 +81,7 @@ export const Contact = () => {
           />
 
           <fieldset className="mb-6">
-            <legend className="mb-3 font-mono-tech text-xs uppercase tracking-[0.08em] text-muted-foreground">
+            <legend className="mb-3 text-sm font-medium text-foreground/90">
               {t.contact.labels.intention}
             </legend>
             <div
@@ -116,7 +116,7 @@ export const Contact = () => {
                         <span className="size-1.5 rounded-full bg-accent" />
                       ) : null}
                     </span>
-                    <span className="font-mono-tech text-xs leading-tight">
+                    <span className="leading-tight">
                       {opt.label}
                     </span>
                   </label>
@@ -129,7 +129,7 @@ export const Contact = () => {
             <div>
               <label
                 htmlFor="c-name"
-                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-muted-foreground"
+                className="text-sm font-medium text-foreground/90"
               >
                 {t.contact.labels.name}
               </label>
@@ -140,14 +140,14 @@ export const Contact = () => {
                 type="text"
                 maxLength={100}
                 autoComplete="name"
-                className="mt-2 h-11 w-full rounded-md border border-border bg-surface-2/40 px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/80 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="mt-2 h-11 w-full rounded-md border border-border bg-surface-2/40 px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 placeholder={t.contact.placeholders.name}
               />
             </div>
             <div>
               <label
                 htmlFor="c-email"
-                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-muted-foreground"
+                className="text-sm font-medium text-foreground/90"
               >
                 {t.contact.labels.email}
               </label>
@@ -157,7 +157,7 @@ export const Contact = () => {
                 required
                 type="email"
                 autoComplete="email"
-                className="mt-2 h-11 w-full rounded-md border border-border bg-surface-2/40 px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/80 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="mt-2 h-11 w-full rounded-md border border-border bg-surface-2/40 px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 placeholder={t.contact.placeholders.email}
               />
             </div>
@@ -166,7 +166,7 @@ export const Contact = () => {
           <div className="mt-5">
             <label
               htmlFor="c-message"
-              className="font-mono-tech text-xs uppercase tracking-[0.08em] text-muted-foreground"
+              className="text-sm font-medium text-foreground/90"
             >
               {t.contact.labels.message}
             </label>
@@ -178,7 +178,7 @@ export const Contact = () => {
               maxLength={MAX_MESSAGE}
               rows={5}
               onChange={(e) => setMessageLength(e.target.value.length)}
-              className="mt-2 w-full rounded-md border border-border bg-surface-2/40 px-3 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/80 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="mt-2 w-full rounded-md border border-border bg-surface-2/40 px-3 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               placeholder={
                 intent === "posicion"
                   ? t.contact.placeholders.position
@@ -194,7 +194,7 @@ export const Contact = () => {
 
           <div
             id="contact-help"
-            className="mt-3 text-[13px] leading-relaxed text-muted-foreground"
+            className="mt-3 text-sm leading-relaxed text-muted-foreground"
             role="status"
             aria-live="polite"
           >

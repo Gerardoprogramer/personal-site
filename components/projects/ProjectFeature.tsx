@@ -165,7 +165,7 @@ export function ProjectFeature({ slug }: { slug: ProjectSlug }) {
       return (
         <section className="overflow-hidden rounded-xl bg-[#e7e3d7] text-[#252d25]">
           <div className="p-6 sm:p-10">
-            <p className="eyebrow mb-4 text-[#536449]">
+            <p className="eyebrow mb-4 text-[#3d4a35]">
               {es
                 ? "Una composición para cada pantalla"
                 : "A composition for every screen"}
