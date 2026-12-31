@@ -609,6 +609,10 @@ html:has(.cookie-banner) {
   html {
     scroll-behavior: auto;
   }
+  /* The rule below only shortens transitions; the logo must not tilt at all. */
+  .header-brand:hover .brand-monogram svg {
+    transform: none;
+  }
   *,
   *::before,
   *::after {
