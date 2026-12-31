@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#14110f"/>
-  <path d="M32 5 55.4 18.5v27L32 59 8.6 45.5v-27Z" fill="#291b1f" stroke="#dd94a5" stroke-width="2.25" stroke-linejoin="round"/>
-  <path d="M46 14.8V29h-4c-1.2-7.9-5.5-11.3-10.4-11.3-6.7 0-10.5 6.2-10.5 14.6 0 8.3 3.7 14 10.4 14 2.8 0 5.3-.8 7-2.3v-8.5H33V32h15v3.5h-3.5v10.2C40.7 48.6 36.4 50 31.4 50c-10.5 0-16.5-7-16.5-17.6C14.9 21.7 21.7 14 32 14c4.2 0 7.7 1.2 10.2 3.4l1.3-2.6Z" fill="#f2ede4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    svg { color: #6e1f30; }
+    .small { display: none; }
+    @media (prefers-color-scheme: dark) { svg { color: #dd94a5; } }
+    @media (max-width: 24px) { .large { display: none; } .small { display: inline; } }
+  </style>
+  <g class="large">
+    <path fill="currentColor" d="M1 15.1C1 13.3 2.6 11.66 4.8 11.13 5.8 9.62 8 8.73 10 8.85 11.6 7.69 14.2 7.33 16 7.9 17.8 7.33 20.4 7.69 22 8.85 24 8.73 26.2 9.62 27.2 11.13 29.4 11.66 31 13.3 31 15.1 31 16.7 29.4 17.5 27.8 17 26.8 18.2 24.6 18.4 23.4 17.4 22.2 18.4 20 18.5 18.8 17.5L13.2 17.5C12 18.5 9.8 18.4 8.6 17.4 7.4 18.4 5.2 18.2 4.2 17 2.6 17.5 1 16.7 1 15.1Z"/>
+    <path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M16 21.5L9.6 16.3M16 21.5L22.4 16.3M16 21.5V16.3"/>
+    <path fill="currentColor" d="M13.75 21.1C14.6 21.9 17.4 21.9 18.25 21.1V28.5H13.75Z"/>
+  </g>
+  <g class="small" transform="scale(2)" shape-rendering="crispEdges">
+    <path fill="currentColor" d="M6 2H10V3H6ZM3 3H13V4H3ZM1 4H15V5H1ZM0 5H16V6H0ZM0 6H16V7H0ZM0 7H4V8H0ZM5 7H11V8H5ZM12 7H16V8H12ZM5 8H6V9H5ZM7 8H9V9H7ZM10 8H11V9H10ZM6 9H10V10H6ZM7 10H9V11H7ZM7 11H9V12H7ZM7 12H9V13H7ZM7 13H9V14H7Z"/>
+  </g>
 </svg>

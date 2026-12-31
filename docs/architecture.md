@@ -321,3 +321,19 @@ Nota sobre el método: el `resize_window` de la extensión de Chrome no cambió 
 **Deployment.** Vercel, from `master`. The canonical host is `https://www.gerardomartinez.dev`. The domain without `www` redirects to it with a 308 issued by Vercel, so an old URL on that host takes two hops: that 308, then the site's 307.
 
 **Reverting.** Each stage of the migration is one merged pull request: `git revert -m 1 <merge commit>` on a new branch, then a pull request. Because the redirects are 307, browsers keep none of them. Not verified: whether Vercel's Instant Rollback is available on this account.
+
+## 13. Logo and icons (2026-12-31, redesign F2)
+
+The logo is a guanacaste tree, the national tree of Costa Rica, drawn in one ink on a 32×32 grid: a wide canopy with a domed centre and foliage groups underneath, and a short trunk that opens into three branches. It replaced a hexagon around the letter G. The decorative letters behind the sections are a separate element and stay.
+
+| File | Content |
+| --- | --- |
+| `components/layout/header/Logo.tsx` | The tree, inline, in the accent colour. The link keeps its accessible name (`header.logoLabel`); the symbol is `aria-hidden` |
+| `app/icon.svg` | Favicon for browsers that use SVG. A media query inside the file swaps in a version drawn pixel by pixel when the icon is 24px or smaller, and the ink follows the browser's colour scheme (`#6e1f30` light, `#dd94a5` dark) |
+| `app/favicon.ico` | 16px (the pixel version), 32px and 48px, in `#c25b78`: one ink with at least 2.9:1 on light and dark tabs, because an ICO cannot follow the colour scheme |
+| `public/apple-icon.png`, `public/icon.png` | 180px and 512px, the tree on the dark background |
+| `public/og-image.svg`, `og-image.png`, `og-image-en.png` | The tree beside the wordmark, and the same tree large and faint (opacity 0.045) on the right as the background, ending above the bottom rule. The PNGs are renders of the SVG; the English one swaps the tagline and the role ("Full Stack Developer" instead of "Desarrollador Full Stack") |
+
+The URLs of the icons and Open Graph images carry a version (`?v=gm-2`, `?v=portfolio-4`) so that browsers and social networks fetch the new files. Raise it when the files change.
+
+Not verified: whether each browser applies the size media query inside a favicon. It works when the SVG is drawn as an image at 16px; the ICO carries the pixel version for the browsers that use it.
