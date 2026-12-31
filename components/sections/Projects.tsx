@@ -3,7 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
-import { explorationProjects, featuredProjects } from "@/content/projects";
+import {
+  coverSrc,
+  explorationProjects,
+  featuredProjects,
+} from "@/content/projects";
 import { caseLabels, projectsContent } from "@/lib/i18n/projects.content";
 import { useTranslation } from "@/lib/i18n/context";
 import { BackgroundLetter } from "@/components/shared/BackgroundLetter";
@@ -65,14 +69,14 @@ export function Projects() {
                     }
                   >
                     <Image
-                      src={project.cover.src}
+                      src={coverSrc(project.cover, language)}
                       alt={copy.coverAlt ?? project.name}
                       width={project.cover.width}
                       height={project.cover.height}
                       loading={index === 0 ? "eager" : "lazy"}
                       sizes={
                         index === 0
-                          ? "(max-width: 768px) 90vw, 1000px"
+                          ? "(max-width: 768px) calc(100vw - 4.75rem), 1000px"
                           : "(max-width: 768px) 90vw, 540px"
                       }
                       className="h-auto w-full"
@@ -144,7 +148,7 @@ export function Projects() {
                         style={{ backgroundColor: project.surface }}
                       >
                         <Image
-                          src={project.cover.src}
+                          src={coverSrc(project.cover, language)}
                           alt={copy.coverAlt ?? project.name}
                           width={project.cover.width}
                           height={project.cover.height}
