@@ -253,18 +253,14 @@ html:has(dialog[open]) {
   color: var(--color-accent);
 }
 .brand-monogram svg {
-  position: absolute;
-  width: 2.1rem;
-  height: 2.4rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  transform-origin: 50% 90%;
   transition: transform 250ms;
 }
-.brand-monogram > span {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  color: var(--foreground);
-}
+/* The tree sways a little, from the base of the trunk. */
 .header-brand:hover .brand-monogram svg {
-  transform: rotate(8deg);
+  transform: rotate(-4deg);
 }
 .brand-name {
   display: none;

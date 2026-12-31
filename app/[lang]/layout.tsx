@@ -89,12 +89,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     icons: {
       icon: {
-        url: "/icon.svg",
+        url: "/icon.svg?v=gm-2",
         sizes: "any",
         type: "image/svg+xml",
       },
       apple: {
-        url: "/apple-icon.png?v=gm-1",
+        url: "/apple-icon.png?v=gm-2",
         sizes: "180x180",
         type: "image/png",
       },
