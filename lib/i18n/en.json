@@ -40,7 +40,15 @@
     "header": {
       "eyebrow": "contact",
       "title": "Tell me what you need to build.",
-      "description": "For a project or a job opportunity. You can also email me directly."
+      "description": "For a project or a job opportunity. If you would rather skip the form, write to me directly."
+    },
+    "greeting": "Hi Gerardo,",
+    "intentionLead": "I am writing because…",
+    "channels": {
+      "email": "Email",
+      "whatsappAction": "Open chat",
+      "resume": "Résumé",
+      "resumeFile": "PDF · English"
     },
     "intents": {
       "service": "I want to hire a service",
@@ -48,7 +56,6 @@
       "other": "Other"
     },
     "labels": {
-      "intention": "Intent",
       "name": "Name",
       "email": "Email",
       "message": "Message"
@@ -61,7 +68,6 @@
       "other": "Tell me what you have in mind."
     },
     "help": "Tell me the context, what you need and the timeline you have in mind.",
-    "directEmail": "or email me at",
     "button": {
       "send": "send message",
       "sent": "message sent",

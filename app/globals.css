@@ -648,6 +648,58 @@ html:has(.cookie-banner) {
   }
 }
 
+/* Contact form written as a letter (redesign F6). */
+.contact-line {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  border-bottom: 1px solid #4a423a;
+  background: transparent;
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  color: var(--color-foreground);
+  transition: border-color 150ms;
+}
+.contact-line::placeholder,
+.contact-ruled::placeholder {
+  color: var(--color-muted-foreground);
+}
+.contact-line:focus {
+  border-bottom-color: var(--color-accent);
+}
+/* Ruled message field. Each rule is the last pixel of a line box: the line
+   height and the rule spacing are the same rem value, there is no vertical
+   padding, and the background scrolls with the text (attachment: local), so
+   the text sits on the rules when it scrolls and at any zoom. */
+.contact-ruled {
+  --rule: 2rem;
+  display: block;
+  width: 100%;
+  min-height: calc(var(--rule) * 5);
+  border: 0;
+  padding: 0;
+  resize: vertical;
+  font-size: 0.9375rem;
+  line-height: var(--rule);
+  color: var(--color-foreground);
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--rule) - 1px),
+    #4a423a calc(var(--rule) - 1px)
+  );
+  background-size: 100% var(--rule);
+  background-attachment: local;
+}
+.contact-ruled:focus {
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--rule) - 1px),
+    rgb(221 148 165 / 0.45) calc(var(--rule) - 1px)
+  );
+}
+
 /* The hero's G: behind the headline and fainter than the other letters. */
 .hero .section-letter > span {
   opacity: 0.035;
