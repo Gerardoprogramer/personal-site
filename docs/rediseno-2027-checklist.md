@@ -36,6 +36,8 @@ Lighthouse 13.6.0, móvil (simulate), `next start` local, n = 5. Mediana [mín�
 
 `/es/proyectos/selvatica`, una sola pasada: LCP 3347 ms.
 
+**Pendiente:** los casos de estudio pasan de 3 s de LCP móvil (Libra 3,2 s, Selvática 3,3 s). Se vuelve a medir tras la F4 (nueva captura de Libra) para ver si mejora.
+
 Hoy el LCP de `/es` es texto. Si el hero muestra imágenes de proyectos, el LCP pasará a ser una imagen.
 
 ### Texto pequeño
