@@ -42,5 +42,5 @@ export function defaultOgImageAlt(lang: Language) {
 }
 
 export function defaultOgImage(lang: Language) {
-  return `/og-image${lang === "en" ? "-en" : ""}.png?v=portfolio-3`;
+  return `/og-image${lang === "en" ? "-en" : ""}.png?v=portfolio-4`;
 }

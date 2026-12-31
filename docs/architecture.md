@@ -332,8 +332,8 @@ The logo is a guanacaste tree, the national tree of Costa Rica, drawn in one ink
 | `app/icon.svg` | Favicon for browsers that use SVG. A media query inside the file swaps in a version drawn pixel by pixel when the icon is 24px or smaller, and the ink follows the browser's colour scheme (`#6e1f30` light, `#dd94a5` dark) |
 | `app/favicon.ico` | 16px (the pixel version), 32px and 48px, in `#c25b78`: one ink with at least 2.9:1 on light and dark tabs, because an ICO cannot follow the colour scheme |
 | `public/apple-icon.png`, `public/icon.png` | 180px and 512px, the tree on the dark background |
-| `public/og-image.svg`, `og-image.png`, `og-image-en.png` | The tree beside the wordmark. The PNGs are renders of the SVG; the English one swaps only the tagline |
+| `public/og-image.svg`, `og-image.png`, `og-image-en.png` | The tree beside the wordmark, and the same tree large and faint (opacity 0.045) on the right as the background, ending above the bottom rule. The PNGs are renders of the SVG; the English one swaps the tagline and the role ("Full Stack Developer" instead of "Desarrollador Full Stack") |
 
-The URLs of the icons and Open Graph images carry a version (`?v=gm-2`, `?v=portfolio-3`) so that browsers and social networks fetch the new files. Raise it when the files change.
+The URLs of the icons and Open Graph images carry a version (`?v=gm-2`, `?v=portfolio-4`) so that browsers and social networks fetch the new files. Raise it when the files change.
 
 Not verified: whether each browser applies the size media query inside a favicon. It works when the SVG is drawn as an image at 16px; the ICO carries the pixel version for the browsers that use it.
