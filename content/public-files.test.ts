@@ -35,14 +35,19 @@ describe("project covers (content/projects.ts)", () => {
     expect(withCover.map((p) => p.slug)).toEqual(projects.map((p) => p.slug));
   });
 
-  it.each(withCover.map((p) => [p.slug, p.cover!] as const))(
-    "%s: the file exists with the declared size",
-    (_slug, cover) => {
-      const file = publicPath(cover.src);
-      expect(existsSync(file), cover.src).toBe(true);
-      expect(pngSize(file)).toEqual({ width: cover.width, height: cover.height });
-    },
-  );
+  // A cover may have one file per language; every one must exist.
+  const files = withCover.flatMap((p) => {
+    const cover = p.cover!;
+    const sources =
+      typeof cover.src === "string" ? [cover.src] : Object.values(cover.src);
+    return sources.map((src) => [p.slug, src, cover] as const);
+  });
+
+  it.each(files)("%s: %s exists with the declared size", (_slug, src, cover) => {
+    const file = publicPath(src);
+    expect(existsSync(file), src).toBe(true);
+    expect(pngSize(file)).toEqual({ width: cover.width, height: cover.height });
+  });
 });
 
 describe("gallery images (content/projects.ts)", () => {

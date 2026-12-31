@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
-import { projectDemo, projects, type Project } from "@/content/projects";
+import {
+  coverSrc,
+  projectDemo,
+  projects,
+  type Project,
+} from "@/content/projects";
 import { projectsContent, caseLabels } from "@/lib/i18n/projects.content";
 import { useTranslation } from "@/lib/i18n/context";
 import { ProjectImage } from "./ProjectImage";
@@ -80,7 +85,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       </header>
       {project.cover ? (
         <ProjectImage
-          src={project.cover.src}
+          src={coverSrc(project.cover, language)}
           alt={copy.coverAlt ?? project.name}
           width={project.cover.width}
           height={project.cover.height}

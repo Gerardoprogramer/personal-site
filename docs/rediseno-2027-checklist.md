@@ -38,6 +38,8 @@ Lighthouse 13.6.0, móvil (simulate), `next start` local, n = 5. Mediana [mín�
 
 **Pendiente:** los casos de estudio pasan de 3 s de LCP móvil (Libra 3,2 s, Selvática 3,3 s). Se vuelve a medir tras la F4 (nueva captura de Libra) para ver si mejora.
 
+**Medición tras la F4 (2026-12-31):** `/es/proyectos/libra` sigue en 3354 ms [3347–3388], igual que antes del cambio en la misma máquina (3354 ms [3342–3381]); `/es` queda en 912 ms. La captura nueva pesa menos en móvil (24 KB frente a 34 KB) y en la pasada sin limitación se pinta con el primer contenido (474 ms). El valor de 3,3 s sale de la simulación de red lenta de Lighthouse, en la que la imagen compite con unos 170 KB de JavaScript y 110 KB de fuentes; `fetchPriority="high"` no lo mejoró (3491 ms) y se descartó. Sigue pendiente.
+
 Hoy el LCP de `/es` es texto. Si el hero muestra imágenes de proyectos, el LCP pasará a ser una imagen.
 
 ### Texto pequeño

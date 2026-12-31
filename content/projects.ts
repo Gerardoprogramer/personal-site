@@ -12,7 +12,12 @@ export interface ProjectImageFile {
   height: number;
 }
 
-export interface ProjectCover extends ProjectImageFile {
+export interface ProjectCover {
+  // One file, or one per site language when the screenshot shows text in
+  // the visitor's language. Every file has the same size.
+  src: string | Record<Language, string>;
+  width: number;
+  height: number;
   // Key of the cover's caption and long description in the project's
   // `images` text (lib/i18n/projects.content.ts), when it has them.
   id?: string;
@@ -54,7 +59,16 @@ export const projects: Project[] = [
     color: "#aebce6",
     surface: "#141927",
     tier: "featured",
-    cover: { src: "/projects/libra-cover.png", width: 1440, height: 900 },
+    // Composed from the live demo browsed as a guest: catalog on desktop and
+    // the sepia reader on a phone. No account or personal data appears.
+    cover: {
+      src: {
+        es: "/projects/libra-cover-es.png",
+        en: "/projects/libra-cover-en.png",
+      },
+      width: 2880,
+      height: 1800,
+    },
     // Versions from Libra's package.json (next 16.4.3, react 19.2.8).
     stack: [
       "Next.js 16",
@@ -187,6 +201,10 @@ export const explorationProjects = projects.filter(
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+
+export function coverSrc(cover: ProjectCover, language: Language) {
+  return typeof cover.src === "string" ? cover.src : cover.src[language];
 }
 
 export function projectDemo(project: Project, language: Language) {
