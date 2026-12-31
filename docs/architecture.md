@@ -12,7 +12,7 @@ Its identity is fixed. Changes to the code must leave these as they are:
 
 - dark, editorial theme;
 - serif headline, monospaced labels;
-- large decorative letters behind the sections, except the hero, which has none since the redesign (section 14);
+- large decorative letters behind the sections, which spell GERARDO in page order;
 - the headline "Del problema real al software que lo resuelve", its second line in the accent color (one color, no gradient);
 - a sober, honest tone: every case study has a "Current scope" section that says what is missing;
 - both languages, with the same content;
@@ -347,4 +347,4 @@ The hero keeps the headline, the buttons to the projects, contact and résumé, 
 - **Images:** Libra's cover is the desktop LCP (`loading="eager"`, `fetchPriority="high"`). A `<picture>` gives screens below 1024px a 1×1 GIF instead, so a phone does not download the desktop covers. The fan's images are lazy and sit in a `display: none` block on desktop, so a desktop browser does not download them.
 - **Motion:** a soft rise on entry and a small lift on hover, only with `prefers-reduced-motion: no-preference`.
 
-The hero no longer has a decorative letter behind it. The section letters that remain read E, R, A, R, D, O, in page order (projects, experience, about, stack, services, contact): the G that opened the name was the hero's.
+The hero keeps its letter G, so the section letters still spell GERARDO in page order (hero, projects, experience, about, stack, services, contact). In the hero it sits at the top left, behind the eyebrow and the headline, on the text side, so it never crosses the project images: on desktop they start in the right column, on small screens the fan starts below the résumé button. It is fainter than the other letters (opacity 0.035 instead of 0.06, or 0.05 on small screens) and sits behind the text (`z-index: -1`), so it barely changes the contrast of the text over it.

@@ -3,10 +3,12 @@
 import { FiArrowDownRight, FiArrowUpRight, FiFileText } from "react-icons/fi";
 import { useTranslation } from "@/lib/i18n/context";
 import { cvHref } from "@/content/portfolio";
+import { BackgroundLetter } from "@/components/shared/BackgroundLetter";
 import { HeroFan, HeroShowcase } from "./HeroProjects";
 
-// The hero has no decorative background letter: the projects fill its right
-// column on desktop. The other sections keep theirs (docs/architecture.md).
+// The hero's letter G sits behind the headline, on the text side and fainter
+// than the other sections' letters, so it never crosses the project images
+// (docs/architecture.md, section 14).
 export function Hero() {
   const { t, language } = useTranslation();
 
@@ -34,6 +36,7 @@ export function Hero() {
 
   return (
     <section id="top" className="hero section-shell relative isolate">
+      <BackgroundLetter letter="G" side="left" position="top" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-20 h-72 w-72 rounded-full bg-secondary/15 blur-[100px]"

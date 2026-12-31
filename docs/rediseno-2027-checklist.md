@@ -40,7 +40,7 @@ Lighthouse 13.6.0, móvil (simulate), `next start` local, n = 5. Mediana [mín�
 
 **Medición tras la F4 (2026-12-31):** `/es/proyectos/libra` sigue en 3354 ms [3347–3388], igual que antes del cambio en la misma máquina (3354 ms [3342–3381]); `/es` queda en 912 ms. La captura nueva pesa menos en móvil (24 KB frente a 34 KB) y en la pasada sin limitación se pinta con el primer contenido (474 ms). El valor de 3,3 s sale de la simulación de red lenta de Lighthouse, en la que la imagen compite con unos 170 KB de JavaScript y 110 KB de fuentes; `fetchPriority="high"` no lo mejoró (3491 ms) y se descartó. Sigue pendiente.
 
-**Medición tras la F3 (hero, 2026-12-31):** Lighthouse móvil, 5 pasadas, mediana: `/es` 913 ms [911–921], `/en` 911 ms [909–947]. Escritorio (`--preset=desktop`): `/es` 255 ms [250–262], `/en` 252 ms [250–254]. El elemento LCP es el titular en móvil y en escritorio; en móvil la composición de escritorio recibe un GIF de 1×1 y no descarga sus portadas.
+**Medición tras la F3 (hero, 2026-12-31):** Lighthouse móvil, 5 pasadas, mediana: `/es` 913 ms [911–921], `/en` 911 ms [909–947]. Escritorio (`--preset=desktop`): `/es` 255 ms [250–262], `/en` 252 ms [250–254]. El elemento LCP es el titular en móvil y en escritorio; en móvil la composición de escritorio recibe un GIF de 1×1 y no descarga sus portadas. Con la G del hero recuperada: móvil `/es` 917 ms [914–926], `/en` 945 ms [912–1689, una pasada atípica]; escritorio `/es` 252 ms [251–255]. El elemento LCP vuelve a ser la G (`div.section-letter > span`), como antes del rediseño.
 
 Hoy el LCP de `/es` es texto. Si el hero muestra imágenes de proyectos, el LCP pasará a ser una imagen.
 

@@ -637,6 +637,11 @@ html:has(.cookie-banner) {
   }
 }
 
+/* The hero's G: behind the headline and fainter than the other letters. */
+.hero .section-letter > span {
+  opacity: 0.035;
+}
+
 /* Small screens: three phone screens in a fan, Libra in front. */
 .hero-fan {
   --fan-scale: 0.92;
