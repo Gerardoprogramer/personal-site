@@ -150,7 +150,7 @@
   },
   "hero": {
     "titleLine1": "From a real problem",
-    "titleLine2": "to software that solves it.",
+    "titleLine2": "to software that solves\u00a0it.",
     "intro": "I’m a full stack developer with a background in Business Informatics. I build complete applications, from business rules to the details of the interface.",
     "viewProjects": "View projects",
     "talk": "Get in touch",
