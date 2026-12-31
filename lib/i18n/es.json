@@ -40,7 +40,15 @@
     "header": {
       "eyebrow": "contacto",
       "title": "Cuéntame qué necesitas construir.",
-      "description": "Para un proyecto o una oportunidad de trabajo. También puedes escribirme directamente por correo."
+      "description": "Para un proyecto o una oportunidad de trabajo. Si prefieres no llenar el formulario, escríbeme directamente."
+    },
+    "greeting": "Hola, Gerardo:",
+    "intentionLead": "Te escribo porque…",
+    "channels": {
+      "email": "Correo",
+      "whatsappAction": "Abrir chat",
+      "resume": "Currículum",
+      "resumeFile": "PDF · español"
     },
     "intents": {
       "service": "Quiero contratar un servicio",
@@ -48,7 +56,6 @@
       "other": "Otro"
     },
     "labels": {
-      "intention": "Intención",
       "name": "Nombre",
       "email": "Correo",
       "message": "Mensaje"
@@ -61,7 +68,6 @@
       "other": "Cuéntame en qué estás pensando."
     },
     "help": "Cuéntame el contexto, qué necesitas y los plazos que tienes en mente.",
-    "directEmail": "o escríbeme a",
     "button": {
       "send": "enviar mensaje",
       "sent": "mensaje enviado",
