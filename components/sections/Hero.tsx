@@ -42,7 +42,7 @@ export function Hero() {
         className="pointer-events-none absolute right-0 top-20 h-72 w-72 rounded-full bg-secondary/15 blur-[100px]"
       />
       <div className="relative lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14">
-        <div>
+        <div className="hero-text">
           <p className="hero-eyebrow eyebrow flex flex-wrap items-center gap-x-5 gap-y-2 text-muted-foreground">
             <span className="text-foreground">Gerardo Martínez Monge</span>
             <span>Liberia, Costa Rica</span>

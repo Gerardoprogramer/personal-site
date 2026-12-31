@@ -634,6 +634,17 @@ html:has(.cookie-banner) {
   }
   .hero-title {
     font-size: clamp(2.6rem, 4.4vw, 4rem);
+    /* Keeps a lone word ("it.") off the last line when the second line wraps. */
+    text-wrap: pretty;
+  }
+  /* The English first line ("From a real problem") is about 8.7em wide, wider
+     than the Spanish one: cap the size to the text column so it stays on one
+     line and the headline keeps three lines, as in Spanish. */
+  .hero-text {
+    container-type: inline-size;
+  }
+  .hero-title:lang(en) {
+    font-size: min(clamp(2.6rem, 4.4vw, 4rem), 11.2cqi);
   }
 }
 
