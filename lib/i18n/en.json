@@ -48,10 +48,10 @@
       "other": "Other"
     },
     "labels": {
-      "intention": "intent",
-      "name": "name",
-      "email": "email",
-      "message": "message"
+      "intention": "Intent",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
     },
     "placeholders": {
       "name": "Your name",

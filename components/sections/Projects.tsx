@@ -47,7 +47,6 @@ export function Projects() {
                 >
                   <span>
                     {String(index + 1).padStart(2, "0")} / {project.name}
-                    {copy.cardLabel && ` · ${copy.cardLabel}`}
                   </span>
                   <FiArrowUpRight
                     aria-hidden="true"
@@ -90,7 +89,7 @@ export function Projects() {
                 className={`py-6 ${index === 0 ? "md:grid md:grid-cols-2 md:gap-10" : ""}`}
               >
                 <div>
-                  <p className="eyebrow mb-2 text-muted-foreground">
+                  <p className="meta mb-2">
                     {copy.category}
                   </p>
                   <h3 className="font-display text-3xl tracking-tight sm:text-4xl">
@@ -156,7 +155,7 @@ export function Projects() {
                       </div>
                     )}
                     <div className="min-w-0">
-                      <p className="eyebrow mb-2 text-muted-foreground">
+                      <p className="meta mb-2">
                         {copy.category}
                       </p>
                       <p className="font-display text-2xl tracking-tight">

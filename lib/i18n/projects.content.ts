@@ -11,7 +11,6 @@ export interface ImageText {
 export interface ProjectContent {
   category: string;
   // Appended to "NN / Name" on the home card when set.
-  cardLabel?: string;
   summary: string;
   headline: string;
   introduction: string;
@@ -161,7 +160,6 @@ export const projectsContent: Record<
   es: {
     libra: {
       category: "Proyecto personal · Publicado",
-      cardLabel: "PROYECTO PERSONAL · PUBLICADO",
       summary:
         "Biblioteca digital bilingüe de literatura clásica: catálogo, lector por capítulos y progreso de lectura que se conserva aunque el texto cambie.",
       headline: "Libros clásicos. Lectura que no pierde el lugar.",
@@ -385,7 +383,6 @@ export const projectsContent: Record<
   en: {
     libra: {
       category: "Personal project · Live",
-      cardLabel: "PERSONAL PROJECT · LIVE",
       summary:
         "Bilingual digital library of classic literature: catalog, chapter reader, and reading progress that survives text edits.",
       headline: "Classic books. Reading that keeps your place.",
