@@ -34,6 +34,8 @@ export interface ProjectShot extends ProjectImageFile {
 export interface Project {
   slug: ProjectSlug;
   name: string;
+  // Used where space is short, such as the names under the hero's phones.
+  shortName?: string;
   year: string;
   color: string;
   surface: string;
@@ -43,6 +45,10 @@ export interface Project {
   // Missing while the screenshot is pending: the image slot then shows a
   // placeholder in development and is left out in production.
   cover?: ProjectCover;
+  // Phone screenshot for the home hero on small screens. Missing when the
+  // project has no phone view: the hero then crops the cover, without a phone
+  // frame, so it does not pass a desktop screen off as a phone one.
+  phone?: ProjectCover;
   // Screenshots shown together after the design decisions.
   gallery?: ProjectShot[];
   stack: string[];
@@ -68,6 +74,15 @@ export const projects: Project[] = [
       },
       width: 2880,
       height: 1800,
+    },
+    // The demo's catalog as a guest, 390 px wide at 2x.
+    phone: {
+      src: {
+        es: "/projects/libra-mobile-es.png",
+        en: "/projects/libra-mobile-en.png",
+      },
+      width: 780,
+      height: 1688,
     },
     // Versions from Libra's package.json (next 16.4.3, react 19.2.8).
     stack: [
@@ -150,11 +165,14 @@ export const projects: Project[] = [
   {
     slug: "obsidian-library",
     name: "Obsidian Library",
+    shortName: "Obsidian",
     year: "2026",
     color: "#dfb978",
     surface: "#211b13",
     tier: "featured",
     cover: { src: "/projects/obsidian-library.png", width: 1440, height: 900 },
+    // The demo's landing page, 390 px wide at 2x. The demo is in Spanish only.
+    phone: { src: "/projects/obsidian-mobile.png", width: 780, height: 1688 },
     stack: [
       "Next.js",
       "TypeScript",

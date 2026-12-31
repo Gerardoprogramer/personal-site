@@ -10,6 +10,8 @@ export interface ImageText {
 
 export interface ProjectContent {
   category: string;
+  // Short line under the project's image in the home hero.
+  tagline?: string;
   // Appended to "NN / Name" on the home card when set.
   summary: string;
   headline: string;
@@ -160,6 +162,7 @@ export const projectsContent: Record<
   es: {
     libra: {
       category: "Proyecto personal · Publicado",
+      tagline: "Biblioteca digital de clásicos",
       summary:
         "Biblioteca digital bilingüe de literatura clásica: catálogo, lector por capítulos y progreso de lectura que se conserva aunque el texto cambie.",
       headline: "Libros clásicos. Lectura que no pierde el lugar.",
@@ -222,6 +225,7 @@ export const projectsContent: Record<
     },
     "obsidian-library": {
       category: "Proyecto personal · Aplicación web",
+      tagline: "Préstamos, membresías y pagos",
       summary:
         "Una biblioteca para lectores y administradores: catálogo, préstamos, reservas y membresías con pagos mediante Stripe.",
       headline: "Una biblioteca. Todo un producto detrás.",
@@ -270,6 +274,7 @@ export const projectsContent: Record<
     },
     "la-central": {
       category: "Desarrollo a medida · ERP + POS",
+      tagline: "ERP y punto de venta a medida",
       summary:
         "Ventas, inventario, caja, compras y fiado en una instalación local compartida por varias cajas.",
       headline: "Software a la medida de un negocio real.",
@@ -383,6 +388,7 @@ export const projectsContent: Record<
   en: {
     libra: {
       category: "Personal project · Live",
+      tagline: "Digital library of classics",
       summary:
         "Bilingual digital library of classic literature: catalog, chapter reader, and reading progress that survives text edits.",
       headline: "Classic books. Reading that keeps your place.",
@@ -445,6 +451,7 @@ export const projectsContent: Record<
     },
     "obsidian-library": {
       category: "Personal project · Web application",
+      tagline: "Loans, memberships and payments",
       summary:
         "A library for readers and administrators: a catalog, loans, reservations and memberships with Stripe payments.",
       headline: "A library. A whole product behind it.",
@@ -493,6 +500,7 @@ export const projectsContent: Record<
     },
     "la-central": {
       category: "Custom software · ERP + POS",
+      tagline: "Custom ERP and point of sale",
       summary:
         "Sales, inventory, cash management, purchasing and customer credit in one local installation shared by multiple registers.",
       headline: "Software shaped around a real business.",

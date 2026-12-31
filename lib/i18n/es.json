@@ -156,7 +156,8 @@
     "talk": "Hablemos",
     "availability": "Disponible para empleo y proyectos",
     "proof": "3 proyectos desplegados · Libra: más de 700 pruebas automatizadas en CI",
-    "cvLabel": "Ver currículum (PDF, se abre en otra pestaña)"
+    "cvLabel": "Ver currículum (PDF, se abre en otra pestaña)",
+    "projectsLabel": "Proyectos destacados"
   },
   "projectsSection": {
     "title": "Tres productos. Tres problemas distintos.",

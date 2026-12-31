@@ -150,13 +150,14 @@
   },
   "hero": {
     "titleLine1": "From a real problem",
-    "titleLine2": "to software that solves it.",
+    "titleLine2": "to software that solves\u00a0it.",
     "intro": "I’m a full stack developer with a background in Business Informatics. I build complete applications, from business rules to the details of the interface.",
     "viewProjects": "View projects",
     "talk": "Get in touch",
     "availability": "Open to roles and projects",
     "proof": "3 deployed projects · Libra: 700+ automated tests in CI",
-    "cvLabel": "View résumé (PDF, opens in a new tab)"
+    "cvLabel": "View résumé (PDF, opens in a new tab)",
+    "projectsLabel": "Featured projects"
   },
   "projectsSection": {
     "title": "Three products. Three different problems.",

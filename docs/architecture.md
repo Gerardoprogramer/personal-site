@@ -12,7 +12,7 @@ Its identity is fixed. Changes to the code must leave these as they are:
 
 - dark, editorial theme;
 - serif headline, monospaced labels;
-- large decorative letters behind the sections;
+- large decorative letters behind the sections, which spell GERARDO in page order;
 - the headline "Del problema real al software que lo resuelve", its second line in the accent color (one color, no gradient);
 - a sober, honest tone: every case study has a "Current scope" section that says what is missing;
 - both languages, with the same content;
@@ -337,3 +337,14 @@ The logo is a guanacaste tree, the national tree of Costa Rica, drawn in one ink
 The URLs of the icons and Open Graph images carry a version (`?v=gm-2`, `?v=portfolio-4`) so that browsers and social networks fetch the new files. Raise it when the files change.
 
 Not verified: whether each browser applies the size media query inside a favicon. It works when the SVG is drawn as an image at 16px; the ICO carries the pixel version for the browsers that use it.
+
+## 14. Hero (2026-12-31, redesign F3)
+
+The hero keeps the headline, the buttons to the projects, contact and résumé, and the availability line. Beside the headline it shows the three featured projects, each a link to its case study (`components/sections/HeroProjects.tsx`).
+
+- **Desktop (1024px and up):** the three covers overlap in the right column. Libra is the largest; Obsidian Library sits on its top corner and La Central on its bottom corner, neither covering Libra's phone. Sizes are in container units (`cqw`) so the composition keeps its shape at every width. Labels sit outside the screenshots. Hover or keyboard focus brings a cover to the front.
+- **Small screens:** availability and the résumé button sit right under the headline. Below them, three phone screens in a fan, Libra in front, with the project names underneath as the links for keyboards and screen readers (the screens are the same links for touch, hidden from both). La Central has no phone screenshot, so its cover is cropped without a phone frame. Short screens (720px tall or less) get a smaller headline and fan.
+- **Images:** Libra's cover is the desktop LCP (`loading="eager"`, `fetchPriority="high"`). A `<picture>` gives screens below 1024px a 1×1 GIF instead, so a phone does not download the desktop covers. The fan's images are lazy and sit in a `display: none` block on desktop, so a desktop browser does not download them.
+- **Motion:** a soft rise on entry and a small lift on hover, only with `prefers-reduced-motion: no-preference`.
+
+The hero keeps its letter G, so the section letters still spell GERARDO in page order (hero, projects, experience, about, stack, services, contact). In the hero it sits at the top left, behind the eyebrow and the headline, on the text side, so it never crosses the project images: on desktop they start in the right column, on small screens the fan starts below the résumé button. It is fainter than the other letters (opacity 0.035 instead of 0.06, or 0.05 on small screens) and sits behind the text (`z-index: -1`), so it barely changes the contrast of the text over it.

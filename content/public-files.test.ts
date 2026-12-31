@@ -36,12 +36,15 @@ describe("project covers (content/projects.ts)", () => {
   });
 
   // A cover may have one file per language; every one must exist.
-  const files = withCover.flatMap((p) => {
-    const cover = p.cover!;
-    const sources =
-      typeof cover.src === "string" ? [cover.src] : Object.values(cover.src);
-    return sources.map((src) => [p.slug, src, cover] as const);
-  });
+  // The hero's phone screenshots are checked the same way.
+  const files = projects.flatMap((p) =>
+    [p.cover, p.phone].flatMap((image) => {
+      if (!image) return [];
+      const sources =
+        typeof image.src === "string" ? [image.src] : Object.values(image.src);
+      return sources.map((src) => [p.slug, src, image] as const);
+    }),
+  );
 
   it.each(files)("%s: %s exists with the declared size", (_slug, src, cover) => {
     const file = publicPath(src);
