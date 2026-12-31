@@ -6,6 +6,7 @@ vi.mock("@/lib/resend", () => ({
 }));
 
 const { POST } = await import("./route");
+const { render, toPlainText } = await import("react-email");
 
 const validBody = {
   name: "Ada Lovelace",
@@ -125,5 +126,71 @@ describe("POST /api/contact", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
 
     expect((await POST(request(validBody))).status).toBe(502);
+  });
+});
+
+// GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr (domutils) need an attacker to
+// control the structure of an HTML or feed document. These tests check that
+// what the visitor writes reaches the email as escaped text, so it adds no
+// element, and that the route never asks Resend for a plain-text version,
+// the only path from this site into html-to-text and domutils.
+describe("contact email escaping", () => {
+
+  // Each payload fits the schema (name <= 100, message 10..2000 characters).
+  const deepNesting = "<div>".repeat(395);
+  const feed = `<rss><channel>${"<item><media:content url='x'/></item>".repeat(50)}</channel></rss>`;
+  const breakout =
+    "</p></td></tr></table><script>alert(1)</script><img src=x onerror=alert(1)><a href='javascript:alert(1)'>x</a>";
+  const payloads = [deepNesting, feed, breakout];
+  const hostileName = "<b>Ada</b><div><img src=x>";
+
+  async function sentHtml(body: Record<string, string>) {
+    send.mockClear();
+    expect((await POST(request(body))).status).toBe(200);
+    const payload = send.mock.calls[0][0];
+    return { payload, html: await render(payload.react) };
+  }
+
+  // How React escapes text content.
+  const escapeHtml = (text: string) =>
+    text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#x27;");
+
+  // Number of tags in the document: escaped text contributes none.
+  const tagCount = (html: string) => (html.match(/</g) ?? []).length;
+
+  it("never asks Resend for a plain-text version", async () => {
+    const { payload } = await sentHtml(validBody);
+    expect(payload).not.toHaveProperty("text");
+    expect(payload).not.toHaveProperty("html");
+  });
+
+  it("escapes the message and the name, so they add no element", async () => {
+    const { html: baseline } = await sentHtml(validBody);
+
+    for (const message of [...payloads, ...payloads.map((p) => `${p}\n\nfin`)]) {
+      expect(message.length).toBeLessThanOrEqual(2000);
+      const { html } = await sentHtml({ ...validBody, name: hostileName, message });
+
+      expect(tagCount(html)).toBe(tagCount(baseline));
+      expect(html).not.toMatch(/<(script|img|a|item|rss|channel|media:content)\b/i);
+      expect(html).toContain(escapeHtml(message));
+      expect(html).toContain(escapeHtml(hostileName));
+    }
+  });
+
+  it("keeps the hostile text as text if a plain-text version is ever added", async () => {
+    for (const message of payloads) {
+      const { html } = await sentHtml({ ...validBody, message });
+      const started = performance.now();
+      const text = toPlainText(html);
+
+      expect(performance.now() - started).toBeLessThan(1000);
+      expect(text).toContain(message.slice(0, 60));
+    }
   });
 });
