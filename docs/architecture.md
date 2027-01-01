@@ -348,3 +348,12 @@ The hero keeps the headline, the buttons to the projects, contact and résumé, 
 - **Motion:** a soft rise on entry and a small lift on hover, only with `prefers-reduced-motion: no-preference`.
 
 The hero keeps its letter G, so the section letters still spell GERARDO in page order (hero, projects, experience, about, stack, services, contact). In the hero it sits at the top left, behind the eyebrow and the headline, on the text side, so it never crosses the project images: on desktop they start in the right column, on small screens the fan starts below the résumé button. It is fainter than the other letters (opacity 0.035 instead of 0.06, or 0.05 on small screens) and sits behind the text (`z-index: -1`), so it barely changes the contrast of the text over it.
+
+## 15. Motion (2026-12-31, redesign F7)
+
+Four small animations, each played once. There are no loops, no parallax and no scroll control. Every one of them needs `prefers-reduced-motion: no-preference`, and only opacity, transform or background-size change, so the layout never moves (CLS 0).
+
+- **Soft entrance of blocks** (`lib/use-reveal.ts`): section headers and project cards fade up 12px when they scroll into view. The server HTML has no reveal state, so the content shows when JavaScript fails. After hydration, only blocks still below the viewport are hidden; blocks in or above it (deep links, restored scroll) are never hidden. React never renders `data-reveal`, so writing it does not fight hydration. A block that gets keyboard focus before it is revealed shows at once, and print always shows everything. The hero has no entrance of this kind, so the LCP does not change (/es mobile 912 ms, desktop 252 ms).
+- **Project cards:** keyboard focus moves the cover, the image and the arrows as hover does (`group-focus-visible:`).
+- **Contact form:** the field's accent line grows from the left on focus, the "sent" check draws itself once, and the error text fades in.
+- **Direct contact rows:** the arrow moves a little and turns pink on hover and on focus.

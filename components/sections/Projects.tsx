@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import type { ComponentProps } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import {
   coverSrc,
@@ -13,6 +14,16 @@ import { useTranslation } from "@/lib/i18n/context";
 import { BackgroundLetter } from "@/components/shared/BackgroundLetter";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { PendingImage } from "@/components/projects/PendingImage";
+import { useReveal } from "@/lib/use-reveal";
+
+// A link that fades up the first time it scrolls into view (see useReveal).
+function RevealLink({
+  delayMs = 0,
+  ...props
+}: ComponentProps<typeof Link> & { delayMs?: number }) {
+  const ref = useReveal<HTMLAnchorElement>(delayMs);
+  return <Link ref={ref} {...props} />;
+}
 
 export function Projects() {
   const { language, t, href } = useTranslation();
@@ -36,8 +47,10 @@ export function Projects() {
         {featuredProjects.map((project, index) => {
           const copy = projectsContent[language][project.slug];
           return (
-            <Link
+            <RevealLink
               key={project.slug}
+              // The two cards that share a row enter one after the other.
+              delayMs={index === 2 ? 80 : 0}
               href={href({ page: "project", slug: project.slug })}
               className={`group block min-w-0 ${index === 0 ? "md:col-span-2" : ""}`}
             >
@@ -54,12 +67,12 @@ export function Projects() {
                   </span>
                   <FiArrowUpRight
                     aria-hidden="true"
-                    className="size-5 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                    className="size-5 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:-translate-y-1"
                   />
                 </div>
                 {project.cover ? (
                   <div
-                    className={`overflow-hidden rounded-t-lg border border-white/10 bg-background shadow-2xl transition-transform duration-500 group-hover:-translate-y-1 ${index === 0 ? "" : "aspect-1.5/1"}`}
+                    className={`overflow-hidden rounded-t-lg border border-white/10 bg-background shadow-2xl transition-transform duration-500 group-hover:-translate-y-1 group-focus-visible:-translate-y-1 ${index === 0 ? "" : "aspect-1.5/1"}`}
                     style={
                       index === 0
                         ? {
@@ -118,13 +131,13 @@ export function Projects() {
                       {labels.view}
                       <FiArrowUpRight
                         aria-hidden="true"
-                        className="size-4 shrink-0"
+                        className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5"
                       />
                     </span>
                   </div>
                 </div>
               </div>
-            </Link>
+            </RevealLink>
           );
         })}
       </div>
@@ -141,7 +154,7 @@ export function Projects() {
                   {/* The whole card is one link: the three images, the name
                       and the summary. Only the cover carries alt text; the
                       phone and the detail are decorative next to it. */}
-                  <Link
+                  <RevealLink
                     href={href({ page: "project", slug: project.slug })}
                     className="group block rounded-xl"
                   >
@@ -157,7 +170,7 @@ export function Projects() {
                               alt={copy.coverAlt ?? project.name}
                               fill
                               sizes="(max-width: 767px) calc(100vw - 4.5rem), (max-width: 1279px) 55vw, 600px"
-                              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] group-focus-visible:scale-[1.02]"
                             />
                           </div>
                         )}
@@ -207,13 +220,13 @@ export function Projects() {
                             {labels.view}
                             <FiArrowUpRight
                               aria-hidden="true"
-                              className="size-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                              className="size-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:-translate-y-1"
                             />
                           </span>
                         </div>
                       </div>
                     </div>
-                  </Link>
+                  </RevealLink>
                 </li>
               );
             })}

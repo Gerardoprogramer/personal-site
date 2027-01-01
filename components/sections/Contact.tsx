@@ -128,7 +128,7 @@ export const Contact = () => {
                   </span>
                   <FiArrowUpRight
                     aria-hidden="true"
-                    className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="size-4 shrink-0 text-muted-foreground transition-[transform,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-accent"
                   />
                   {newTab && <span className="sr-only">({t.common.newTab})</span>}
                 </a>
@@ -268,7 +268,11 @@ export const Contact = () => {
               role="status"
               aria-live="polite"
             >
-              {status === "error" ? t.contact.error : t.contact.help}
+              {status === "error" ? (
+                <span className="contact-error">{t.contact.error}</span>
+              ) : (
+                t.contact.help
+              )}
             </div>
             <div className="shrink-0 font-mono-tech text-xs leading-relaxed text-muted-foreground">
               {messageLength}/{MAX_MESSAGE}
@@ -290,7 +294,7 @@ export const Contact = () => {
               {status === "sent" ? (
                 <>
                   {t.contact.button.sent}
-                  <FiCheck aria-hidden="true" className="size-4 shrink-0" />
+                  <FiCheck aria-hidden="true" className="contact-check size-4 shrink-0" />
                 </>
               ) : status === "sending" ? (
                 <>{t.contact.button.sending}</>

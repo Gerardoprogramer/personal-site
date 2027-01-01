@@ -654,19 +654,25 @@ html:has(.cookie-banner) {
   width: 100%;
   min-height: 2.75rem;
   border: 0;
-  border-bottom: 1px solid #4a423a;
-  background: transparent;
+  /* Two bottom lines: the resting rule, and an accent rule that grows from
+     the left on focus. */
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 0%
+      1px no-repeat,
+    linear-gradient(#4a423a, #4a423a) left bottom / 100% 1px no-repeat;
   padding: 0.5rem 0;
   font-size: 0.9375rem;
   color: var(--color-foreground);
-  transition: border-color 150ms;
+  transition: background-size 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .contact-line::placeholder,
 .contact-ruled::placeholder {
   color: var(--color-muted-foreground);
 }
 .contact-line:focus {
-  border-bottom-color: var(--color-accent);
+  background-size:
+    100% 1px,
+    100% 1px;
 }
 /* Ruled message field. Each rule is the last pixel of a line box: the line
    height and the rule spacing are the same rem value, there is no vertical
@@ -698,6 +704,58 @@ html:has(.cookie-banner) {
     transparent calc(var(--rule) - 1px),
     rgb(221 148 165 / 0.45) calc(var(--rule) - 1px)
   );
+}
+
+/* Form states: the sent check draws itself once and the error text fades
+   in. Neither repeats. */
+@keyframes contact-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes contact-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-check polyline {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: contact-check-draw 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms
+      forwards;
+  }
+  .contact-error {
+    animation: contact-fade-in 260ms ease-out both;
+  }
+}
+
+/* Soft entrance of blocks below the fold (see lib/use-reveal.ts). The state
+   only exists after JavaScript has run and only when motion is welcome; only
+   opacity and transform change, so the layout never moves. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 520ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  /* A keyboard user who tabs into a block before it is revealed sees it. */
+  [data-reveal="pending"]:focus-within {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0ms;
+  }
+}
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* The hero's G: behind the headline and fainter than the other letters. */
