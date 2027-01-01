@@ -8,6 +8,7 @@ import { getProfile } from "@/content/profile";
 import { useNavLinks } from "@/hooks/use-nav-links";
 import { useTranslation } from "@/lib/i18n/context";
 import { TreeMark } from "@/components/shared/TreeMark";
+import { CurrentYear } from "./CurrentYear";
 
 // Closing of every page (redesign F8): the signature, the sections, and the
 // direct channels, in the same serif-and-sans voice as the contact letter.
@@ -17,7 +18,7 @@ const headingClass = "meta mb-3 uppercase tracking-[0.08em]";
 const socialClass =
   "inline-flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-accent hover:text-accent";
 
-export const Footer = () => {
+export const Footer = ({ buildYear }: { buildYear: number }) => {
   const { t, language, href } = useTranslation();
   const { links } = useNavLinks();
   const profile = getProfile(t);
@@ -126,7 +127,7 @@ export const Footer = () => {
         </div>
 
         <p className="meta mt-12 border-t border-border pt-6">
-          © {new Date().getFullYear()} {profile.name} · {t.footer.builtWith}
+          © <CurrentYear buildYear={buildYear} /> {profile.name} · {t.footer.builtWith}
         </p>
       </div>
     </footer>
