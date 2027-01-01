@@ -201,6 +201,15 @@ html:has(dialog[open]) {
   top: 0.025em;
   transform: none;
 }
+/* In a section narrower than the screen, a letter on the right runs to the
+   screen's edge instead of being cut at the content column. <main> clips
+   the overflow, so the page never scrolls sideways. */
+.section-shell > .section-letter[data-side="right"] {
+  right: min(0px, calc(50% - 50vw));
+}
+#main-content {
+  overflow-x: clip;
+}
 .section-letter[data-size="compact"] > span {
   font-size: clamp(12rem, 20vw, 15rem);
 }
@@ -901,6 +910,11 @@ html:has(.cookie-banner) {
   right: 0;
   z-index: 3;
   width: 38cqw;
+}
+/* La Central's screen is 16:9: its frame keeps that ratio so the total and
+   the "Cobrar" button on the right are not cropped. */
+.hero-shot[data-project="la-central"] .hero-shot__frame {
+  aspect-ratio: 16 / 9;
 }
 .hero-shot:hover,
 .hero-shot:focus-within {
