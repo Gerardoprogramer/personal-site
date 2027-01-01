@@ -72,7 +72,7 @@ export function Projects() {
                 </div>
                 {project.cover ? (
                   <div
-                    className={`overflow-hidden rounded-t-lg border border-white/10 bg-background shadow-2xl transition-transform duration-500 group-hover:-translate-y-1 group-focus-visible:-translate-y-1 ${index === 0 ? "" : "aspect-1.5/1"}`}
+                    className={`overflow-hidden rounded-t-lg border border-white/10 bg-background shadow-2xl transition-transform duration-500 group-hover:-translate-y-1 group-focus-visible:-translate-y-1 ${index === 0 ? "" : "aspect-video"}`}
                     style={
                       index === 0
                         ? {
@@ -92,7 +92,15 @@ export function Projects() {
                           ? "(max-width: 768px) calc(100vw - 4.75rem), 1000px"
                           : "(max-width: 768px) 90vw, 540px"
                       }
-                      className="h-auto w-full"
+                      // The lead card's frame takes the image's own ratio. The
+                      // other two share a 16:9 frame so their text lines up;
+                      // the image fills it from the top (La Central is 16:9,
+                      // Obsidian loses only the empty band at its bottom).
+                      className={
+                        index === 0
+                          ? "h-auto w-full"
+                          : "h-full w-full object-cover object-top"
+                      }
                     />
                   </div>
                 ) : (
