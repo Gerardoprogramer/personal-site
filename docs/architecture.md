@@ -357,3 +357,10 @@ Four small animations, each played once. There are no loops, no parallax and no 
 - **Project cards:** keyboard focus moves the cover, the image and the arrows as hover does (`group-focus-visible:`).
 - **Contact form:** the field's accent line grows from the left on focus, the "sent" check draws itself once, and the error text fades in.
 - **Direct contact rows:** the arrow moves a little and turns pink on hover and on focus.
+
+## 16. Closing pages (2026-12-31, redesign F8)
+
+- **Footer:** the tree, the name in the serif, the role, and the availability line from the contact section. Then the sections and the direct channels in sans at 14px (they were mono at 12px, in lowercase). It links to the privacy policy. GitHub and LinkedIn stay as round icons; email and WhatsApp appear once, in the channel list. On small screens the sections sit in two columns. Every link is 44px tall on touch screens.
+- **Privacy policy:** the same voice as the case studies. The title column sits beside the text on wide screens, and the headings are in the serif. The body text is 16px instead of 14px.
+- **404:** `app/global-not-found.tsx` is bilingual, so Spanish and English sit in two columns on wide screens and share rows (subgrid), which lines up their buttons. It has one `h1`, and each half has its own `lang`. Lighthouse does not audit pages that answer 404.
+- **Small text:** the theme sets `text-xs` to 13px. After this phase the only text under 13px is the mobile dock (12px labels under icons, as in a tab bar; they must fit five items at 360px).

@@ -7,12 +7,9 @@
     "status": "Open to full-time roles and freelance projects"
   },
   "footer": {
-    "statusLabel": "status:",
-    "status": "available",
     "builtWith": "built with intent",
     "titleContact": "direct contact",
-    "titleNav": "navigation",
-    "descargar": "download"
+    "titleNav": "navigation"
   },
   "experience": {
     "4thewords": {
@@ -129,10 +126,10 @@
   },
   "common": {
     "skipToContent": "Skip to content",
-    "backHome": "back to home",
+    "backHome": "Back to home",
     "viewResume": "View résumé",
     "newTab": "open in a new tab",
-    "cookiePreferences": "cookie preferences",
+    "cookiePreferences": "Cookie preferences",
     "sendEmail": "Send email"
   },
   "header": {

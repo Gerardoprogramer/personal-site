@@ -7,12 +7,9 @@
     "status": "Disponible para empleo fijo y proyectos freelance"
   },
   "footer": {
-    "statusLabel": "estado:",
-    "status": "disponible",
     "builtWith": "construido con criterio",
     "titleContact": "contacto directo",
-    "titleNav": "navegación",
-    "descargar": "descargar"
+    "titleNav": "navegación"
   },
   "experience": {
     "4thewords": {
@@ -129,10 +126,10 @@
   },
   "common": {
     "skipToContent": "Saltar al contenido",
-    "backHome": "volver al inicio",
+    "backHome": "Volver al inicio",
     "viewResume": "Ver currículum",
     "newTab": "abrir en otra pestaña",
-    "cookiePreferences": "preferencias de cookies",
+    "cookiePreferences": "Preferencias de cookies",
     "sendEmail": "Enviar correo"
   },
   "header": {
