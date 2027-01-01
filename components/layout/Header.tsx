@@ -176,7 +176,7 @@ export function Header() {
             ))}
           </nav>
           <div className="sheet-footer">
-            <p className="eyebrow mb-3 text-muted-foreground">
+            <p className="meta mb-3">
               {t.header.connect}
             </p>
             <SocialLinks expanded />

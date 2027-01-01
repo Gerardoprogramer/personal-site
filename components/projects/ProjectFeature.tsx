@@ -165,7 +165,7 @@ export function ProjectFeature({ slug }: { slug: ProjectSlug }) {
       return (
         <section className="overflow-hidden rounded-xl bg-[#e7e3d7] text-[#252d25]">
           <div className="p-6 sm:p-10">
-            <p className="eyebrow mb-4 text-[#536449]">
+            <p className="eyebrow mb-4 text-[#3d4a35]">
               {es
                 ? "Una composición para cada pantalla"
                 : "A composition for every screen"}
@@ -183,26 +183,26 @@ export function ProjectFeature({ slug }: { slug: ProjectSlug }) {
           </div>
           <div className="grid grid-cols-[1fr_0.32fr] items-start gap-3 px-4 pb-6 sm:gap-7 sm:px-10 sm:pb-10">
             <Image
-              src="/projects/selvatica-experiences.png"
+              src="/projects/selvatica-experiences.jpg"
               alt={
                 es
                   ? "Sección de experiencias de Selvática en escritorio"
                   : "Selvática experiences section on desktop"
               }
-              width={1440}
-              height={1000}
+              width={2880}
+              height={2000}
               sizes="(max-width: 768px) 65vw, 780px"
               className="mt-7 h-auto w-full rounded-md shadow-xl"
             />
             <Image
-              src="/projects/selvatica-mobile.png"
+              src="/projects/selvatica-mobile.jpg"
               alt={
                 es
                   ? "Portada de Selvática adaptada a móvil"
                   : "Selvática homepage adapted for mobile"
               }
-              width={390}
-              height={844}
+              width={780}
+              height={1688}
               sizes="(max-width: 768px) 22vw, 260px"
               className="h-auto w-full rounded-xl border-4 border-[#252d25] shadow-xl"
             />

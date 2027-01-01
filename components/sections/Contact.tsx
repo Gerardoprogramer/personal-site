@@ -2,13 +2,22 @@
 
 import { SectionHeader } from "../shared/SectionHeader";
 import { useState } from "react";
+import { cvFiles, cvHref, socials } from "@/content/portfolio";
 import { profileStatic as profile } from "@/content/profile";
 import { useTranslation } from "@/lib/i18n/context";
-import { FiArrowRight, FiCheck } from "react-icons/fi";
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiCheck,
+  FiFileText,
+  FiMail,
+} from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { BackgroundLetter } from "../shared/BackgroundLetter";
+import { TreeMark } from "../shared/TreeMark";
 
 export const Contact = () => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const [intent, setIntent] = useState("servicio");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
@@ -54,20 +63,90 @@ export const Contact = () => {
     }
   };
 
+  // Direct channels, at hand without filling in the form.
+  const channels = [
+    {
+      key: "email",
+      href: socials.email,
+      label: t.contact.channels.email,
+      value: profile.email,
+      Icon: FiMail,
+    },
+    {
+      key: "whatsapp",
+      href: socials.whatsapp,
+      label: "WhatsApp",
+      value: t.contact.channels.whatsappAction,
+      Icon: FaWhatsapp,
+      newTab: true,
+    },
+    {
+      key: "resume",
+      href: cvHref(language),
+      label: t.contact.channels.resume,
+      value: t.contact.channels.resumeFile,
+      Icon: FiFileText,
+      download: cvFiles[language],
+    },
+  ];
+
   return (
     <section id="contacto" className="relative isolate overflow-hidden py-24">
       <BackgroundLetter letter="O" />
-      <div className="mx-auto max-w-3xl px-6">
-        <SectionHeader
-          align="center"
-          eyebrow={t.contact.header.eyebrow}
-          title={t.contact.header.title}
-          description={t.contact.header.description}
-          index="06"
-        />
+      <div className="mx-auto grid max-w-6xl items-start gap-12 px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+          <SectionHeader
+            eyebrow={t.contact.header.eyebrow}
+            title={t.contact.header.title}
+            description={t.contact.header.description}
+            index="06"
+            size="lg"
+          />
+
+          <ul
+            aria-label={t.footer.titleContact}
+            className="mt-8 border-b border-border"
+          >
+            {channels.map(({ key, href, label, value, Icon, newTab, download }) => (
+              <li key={key} className="border-t border-border">
+                <a
+                  href={href}
+                  {...(newTab
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  {...(download ? { download } : {})}
+                  className="group grid min-h-17 grid-cols-[2.5rem_1fr_auto] items-center py-2 transition-colors hover:text-accent"
+                >
+                  <Icon aria-hidden="true" className="size-4.5 text-accent" />
+                  <span className="min-w-0">
+                    <span className="meta block">
+                      {label}
+                    </span>
+                    <span className="mt-0.5 block break-words text-foreground group-hover:text-accent">
+                      {value}
+                    </span>
+                  </span>
+                  <FiArrowUpRight
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted-foreground transition-[transform,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-accent"
+                  />
+                  {newTab && <span className="sr-only">({t.common.newTab})</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
+            <TreeMark className="size-6 shrink-0 text-accent/70" />
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="size-2 rounded-full bg-[#91c6a4]" />
+              {t.hero.availability}
+            </span>
+          </p>
+        </div>
 
         <form
-          className="surface-card relative mt-12 p-6 sm:p-8"
+          className="relative rounded-2xl border border-border bg-surface p-6 sm:p-10"
           onSubmit={handleSubmit}
           aria-describedby="contact-help"
         >
@@ -80,23 +159,27 @@ export const Contact = () => {
             aria-hidden="true"
           />
 
-          <fieldset className="mb-6">
-            <legend className="mb-3 font-mono-tech text-xs uppercase tracking-[0.08em] text-muted-foreground">
-              {t.contact.labels.intention}
+          <p className="font-display text-3xl leading-tight sm:text-4xl">
+            {t.contact.greeting}
+          </p>
+
+          <fieldset className="mt-6">
+            <legend id="contact-intent" className="mb-3 text-[0.9375rem] text-muted-foreground">
+              {t.contact.intentionLead}
             </legend>
             <div
               role="radiogroup"
-              aria-label={t.contact.labels.intention}
-              className="grid gap-2 sm:grid-cols-3"
+              aria-labelledby="contact-intent"
+              className="flex flex-wrap gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
             >
               {intents.map((opt) => {
                 const active = intent === opt.value;
                 return (
                   <label
                     key={opt.value}
-                    className={`flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3 text-sm transition-colors focus-within:outline-2 focus-within:outline-accent focus-within:outline-offset-2 ${active
-                        ? "border-accent bg-accent/10 text-foreground"
-                        : "border-border bg-surface-2/40 text-muted-foreground hover:border-primary/40"
+                    className={`flex min-h-11 cursor-pointer items-center rounded-3xl border px-4 py-2 text-sm leading-snug transition-colors focus-within:outline-2 focus-within:outline-accent focus-within:outline-offset-2 ${active
+                        ? "border-accent bg-accent/12 text-foreground"
+                        : "border-border text-muted-foreground hover:border-primary/40"
                       }`}
                   >
                     <input
@@ -107,29 +190,18 @@ export const Contact = () => {
                       onChange={() => setIntent(opt.value)}
                       className="sr-only"
                     />
-                    <span
-                      aria-hidden="true"
-                      className={`grid size-4 shrink-0 place-items-center rounded-full border ${active ? "border-accent" : "border-border"
-                        }`}
-                    >
-                      {active ? (
-                        <span className="size-1.5 rounded-full bg-accent" />
-                      ) : null}
-                    </span>
-                    <span className="font-mono-tech text-xs leading-tight">
-                      {opt.label}
-                    </span>
+                    {opt.label}
                   </label>
                 );
               })}
             </div>
           </fieldset>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="c-name"
-                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-muted-foreground"
+                className="text-sm font-medium text-foreground/90"
               >
                 {t.contact.labels.name}
               </label>
@@ -140,14 +212,14 @@ export const Contact = () => {
                 type="text"
                 maxLength={100}
                 autoComplete="name"
-                className="mt-2 h-11 w-full rounded-md border border-border bg-surface-2/40 px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/80 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="contact-line mt-1"
                 placeholder={t.contact.placeholders.name}
               />
             </div>
             <div>
               <label
                 htmlFor="c-email"
-                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-muted-foreground"
+                className="text-sm font-medium text-foreground/90"
               >
                 {t.contact.labels.email}
               </label>
@@ -157,16 +229,16 @@ export const Contact = () => {
                 required
                 type="email"
                 autoComplete="email"
-                className="mt-2 h-11 w-full rounded-md border border-border bg-surface-2/40 px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/80 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="contact-line mt-1"
                 placeholder={t.contact.placeholders.email}
               />
             </div>
           </div>
 
-          <div className="mt-5">
+          <div className="mt-7">
             <label
               htmlFor="c-message"
-              className="font-mono-tech text-xs uppercase tracking-[0.08em] text-muted-foreground"
+              className="text-sm font-medium text-foreground/90"
             >
               {t.contact.labels.message}
             </label>
@@ -178,7 +250,7 @@ export const Contact = () => {
               maxLength={MAX_MESSAGE}
               rows={5}
               onChange={(e) => setMessageLength(e.target.value.length)}
-              className="mt-2 w-full rounded-md border border-border bg-surface-2/40 px-3 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/80 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="contact-ruled mt-2"
               placeholder={
                 intent === "posicion"
                   ? t.contact.placeholders.position
@@ -187,18 +259,24 @@ export const Contact = () => {
                     : t.contact.placeholders.other
               }
             />
-            <div className="mt-1 text-right font-mono-tech text-xs text-muted-foreground">
-              {messageLength}/{MAX_MESSAGE}
-            </div>
           </div>
 
-          <div
-            id="contact-help"
-            className="mt-3 text-[13px] leading-relaxed text-muted-foreground"
-            role="status"
-            aria-live="polite"
-          >
-            {status === "error" ? t.contact.error : t.contact.help}
+          <div className="mt-2 flex items-start justify-between gap-4">
+            <div
+              id="contact-help"
+              className={`text-sm leading-relaxed ${status === "error" ? "text-destructive" : "text-muted-foreground"}`}
+              role="status"
+              aria-live="polite"
+            >
+              {status === "error" ? (
+                <span className="contact-error">{t.contact.error}</span>
+              ) : (
+                t.contact.help
+              )}
+            </div>
+            <div className="shrink-0 font-mono-tech text-xs leading-relaxed text-muted-foreground">
+              {messageLength}/{MAX_MESSAGE}
+            </div>
           </div>
           {/* Announces a sent message to screen readers. Sighted visitors see
               the same text on the button. */}
@@ -206,24 +284,17 @@ export const Contact = () => {
             {status === "sent" ? t.contact.button.sent : ""}
           </p>
 
-          <div className="mt-6 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex min-h-11 flex-wrap items-center gap-2 font-mono-tech text-xs text-muted-foreground transition-colors hover:text-accent"
-            >
-              {t.contact.directEmail}{" "}
-              <span className="text-foreground">{profile.email}</span>
-            </a>
+          <div className="mt-7 flex justify-end">
             <button
               type="submit"
               disabled={status === "sending" || status === "sent"}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-6 font-mono-tech text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 disabled:opacity-70"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 font-mono-tech text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 disabled:opacity-70 sm:w-auto"
               style={{ boxShadow: "var(--shadow-glow)" }}
             >
               {status === "sent" ? (
                 <>
                   {t.contact.button.sent}
-                  <FiCheck aria-hidden="true" className="size-4 shrink-0" />
+                  <FiCheck aria-hidden="true" className="contact-check size-4 shrink-0" />
                 </>
               ) : status === "sending" ? (
                 <>{t.contact.button.sending}</>

@@ -82,52 +82,56 @@ export async function PrivacyRoute({
   await check(params, lang);
   const t = dictionaries[lang].privacy;
 
+  // Same voice as the case studies: serif headings, sans body text at
+  // reading size, the title column beside the text on wide screens.
   return (
-    <div className="max-w-2xl mx-auto px-5 sm:px-6 pb-20 pt-32">
+    <article className="section-shell pb-20 pt-28 sm:pt-36">
       <JsonLd data={personBaseJsonLd()} />
       <Link
         href={pathFor({ page: "home" }, lang)}
-        className="font-mono-tech text-xs text-muted-foreground hover:text-accent transition-colors mb-8 inline-flex items-center gap-2"
+        className="button-text text-muted-foreground"
       >
         <FiArrowLeft aria-hidden="true" className="size-4 shrink-0" />
         {dictionaries[lang].common.backHome}
       </Link>
 
-      <h1 className="text-2xl sm:text-3xl font-display font-medium text-foreground mb-2">
-        {t.title}
-      </h1>
-      <p className="font-mono-tech text-xs text-muted-foreground mb-10">
-        {t.lastUpdated}
-      </p>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+        <header className="lg:sticky lg:top-32 lg:self-start">
+          <h1 className="font-display text-4xl tracking-tight sm:text-5xl">
+            {t.title}
+          </h1>
+          <p className="meta mt-4">{t.lastUpdated}</p>
+        </header>
 
-      <p className="text-sm text-muted-foreground leading-relaxed mb-10">
-        {t.intro}
-      </p>
+        <div className="max-w-2xl">
+          <p className="text-lg leading-relaxed text-foreground/90">
+            {t.intro}
+          </p>
 
-      <div className="space-y-8">
-        {t.sections.map((section) => (
-          <section key={section.heading}>
-            <h2 className="font-mono-tech text-sm text-accent mb-2">
-              {section.heading}
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {section.body}
-            </p>
-          </section>
-        ))}
+          <div className="mt-12 divide-y divide-border border-y border-border">
+            {t.sections.map((section) => (
+              <section key={section.heading} className="py-8">
+                <h2 className="font-display text-2xl tracking-tight">
+                  {section.heading}
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                  {section.body}
+                </p>
+              </section>
+            ))}
+          </div>
+
+          <p className="mt-8 text-base text-muted-foreground">
+            {t.contact}{" "}
+            <a
+              href={`mailto:${profileStatic.email}`}
+              className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            >
+              {profileStatic.email}
+            </a>
+          </p>
+        </div>
       </div>
-
-      <div className="mt-12 pt-6 border-t border-border">
-        <p className="text-sm text-muted-foreground">
-          {t.contact}{" "}
-          <a
-            href={`mailto:${profileStatic.email}`}
-            className="text-muted-foreground hover:text-accent transition-colors"
-          >
-            {profileStatic.email}
-          </a>
-        </p>
-      </div>
-    </div>
+    </article>
   );
 }

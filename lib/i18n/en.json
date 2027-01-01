@@ -7,12 +7,9 @@
     "status": "Open to full-time roles and freelance projects"
   },
   "footer": {
-    "statusLabel": "status:",
-    "status": "available",
     "builtWith": "built with intent",
     "titleContact": "direct contact",
-    "titleNav": "navigation",
-    "descargar": "download"
+    "titleNav": "navigation"
   },
   "experience": {
     "4thewords": {
@@ -40,7 +37,15 @@
     "header": {
       "eyebrow": "contact",
       "title": "Tell me what you need to build.",
-      "description": "For a project or a job opportunity. You can also email me directly."
+      "description": "For a project or a job opportunity. If you would rather skip the form, write to me directly."
+    },
+    "greeting": "Hi Gerardo,",
+    "intentionLead": "I am writing because…",
+    "channels": {
+      "email": "Email",
+      "whatsappAction": "Open chat",
+      "resume": "Résumé",
+      "resumeFile": "PDF · English"
     },
     "intents": {
       "service": "I want to hire a service",
@@ -48,10 +53,9 @@
       "other": "Other"
     },
     "labels": {
-      "intention": "intent",
-      "name": "name",
-      "email": "email",
-      "message": "message"
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
     },
     "placeholders": {
       "name": "Your name",
@@ -61,7 +65,6 @@
       "other": "Tell me what you have in mind."
     },
     "help": "Tell me the context, what you need and the timeline you have in mind.",
-    "directEmail": "or email me at",
     "button": {
       "send": "send message",
       "sent": "message sent",
@@ -112,7 +115,7 @@
       },
       {
         "heading": "Cookies and local storage",
-        "body": "This site writes a single cookie of its own, \"language\", which remembers for one year the language you chose (es or en) so the site opens in that language next time. It is written when you switch language with the selector or open a link that states the language. Your choice about Analytics (accept or reject) is not stored in a cookie but in your browser's local storage, where it stays until you change it or clear the site's data. Google Analytics uses its own cookies only if you gave your consent. You can change your decision at any time from the \"cookie preferences\" link in the footer."
+        "body": "This site writes a single cookie of its own, \"language\", which remembers for one year the language you chose (es or en) so the site opens in that language next time. It is written when you switch language with the selector or open a link that states the language. Your choice about Analytics (accept or reject) is not stored in a cookie but in your browser's local storage, where it stays until you change it or clear the site's data. Google Analytics uses its own cookies only if you gave your consent. You can change your decision at any time from the \"Cookie preferences\" link in the footer."
       },
       {
         "heading": "Your rights",
@@ -123,10 +126,10 @@
   },
   "common": {
     "skipToContent": "Skip to content",
-    "backHome": "back to home",
+    "backHome": "Back to home",
     "viewResume": "View résumé",
     "newTab": "open in a new tab",
-    "cookiePreferences": "cookie preferences",
+    "cookiePreferences": "Cookie preferences",
     "sendEmail": "Send email"
   },
   "header": {
@@ -150,13 +153,14 @@
   },
   "hero": {
     "titleLine1": "From a real problem",
-    "titleLine2": "to software that solves it.",
+    "titleLine2": "to software that solves\u00a0it.",
     "intro": "I’m a full stack developer with a background in Business Informatics. I build complete applications, from business rules to the details of the interface.",
     "viewProjects": "View projects",
     "talk": "Get in touch",
     "availability": "Open to roles and projects",
     "proof": "3 deployed projects · Libra: 700+ automated tests in CI",
-    "cvLabel": "View résumé (PDF, opens in a new tab)"
+    "cvLabel": "View résumé (PDF, opens in a new tab)",
+    "projectsLabel": "Featured projects"
   },
   "projectsSection": {
     "title": "Three products. Three different problems.",

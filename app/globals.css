@@ -20,6 +20,9 @@
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), Arial, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
+  /* Smallest text size: 13px instead of Tailwind's 12px (redesign F1). */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.55;
 }
 
 :root {
@@ -77,13 +80,27 @@
   font-family: var(--font-mono);
 }
 
+/* Uppercase label for structural headings: section index, case study
+   sections. For metadata use `meta`, which is not uppercase. */
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 450;
   line-height: 1.6;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-accent);
+}
+
+/* Metadata label: category, role, year, notes. Same size as `eyebrow`,
+   sentence case and muted. */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 450;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--color-muted-foreground);
 }
 
 @utility surface-card {
@@ -236,18 +253,14 @@ html:has(dialog[open]) {
   color: var(--color-accent);
 }
 .brand-monogram svg {
-  position: absolute;
-  width: 2.1rem;
-  height: 2.4rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  transform-origin: 50% 90%;
   transition: transform 250ms;
 }
-.brand-monogram > span {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  color: var(--foreground);
-}
+/* The tree sways a little, from the base of the trunk. */
 .header-brand:hover .brand-monogram svg {
-  transform: rotate(8deg);
+  transform: rotate(-4deg);
 }
 .brand-name {
   display: none;
@@ -325,7 +338,7 @@ html:has(dialog[open]) {
   min-height: 3.375rem;
   border-radius: 1.125rem;
   color: var(--color-muted-foreground);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   transition:
     background 180ms,
@@ -581,7 +594,7 @@ html:has(.cookie-banner) {
     gap: 0;
   }
   .dock-link {
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
   }
   .sheet-content {
     padding-inline: 1.125rem;
@@ -592,9 +605,403 @@ html:has(.cookie-banner) {
   }
 }
 
+/* Home hero (components/sections/Hero.tsx and HeroProjects.tsx). */
+.hero {
+  padding-top: 5.75rem;
+  padding-bottom: 3rem;
+}
+.hero-eyebrow {
+  margin-bottom: 1rem;
+}
+/* 40px on a 390px phone, so the English headline keeps three lines. */
+.hero-title {
+  font-size: clamp(2.5rem, 5.3vw + 0.6rem, 4.75rem);
+}
+.hero-quick {
+  margin-top: 1rem;
+}
+@media (min-width: 640px) {
+  .hero {
+    padding-top: 9rem;
+  }
+  .hero-eyebrow {
+    margin-bottom: 1.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    padding-top: 9.5rem;
+  }
+  .hero-title {
+    font-size: clamp(2.6rem, 4.4vw, 4rem);
+    /* Keeps a lone word ("it.") off the last line when the second line wraps. */
+    text-wrap: pretty;
+  }
+  /* The English first line ("From a real problem") is about 8.7em wide, wider
+     than the Spanish one: cap the size to the text column so it stays on one
+     line and the headline keeps three lines, as in Spanish. */
+  .hero-text {
+    container-type: inline-size;
+  }
+  .hero-title:lang(en) {
+    font-size: min(clamp(2.6rem, 4.4vw, 4rem), 11.2cqi);
+  }
+}
+
+/* Contact form written as a letter (redesign F6). */
+.contact-line {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  /* Two bottom lines: the resting rule, and an accent rule that grows from
+     the left on focus. */
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 0%
+      1px no-repeat,
+    linear-gradient(#4a423a, #4a423a) left bottom / 100% 1px no-repeat;
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  color: var(--color-foreground);
+  transition: background-size 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.contact-line::placeholder,
+.contact-ruled::placeholder {
+  color: var(--color-muted-foreground);
+}
+.contact-line:focus {
+  background-size:
+    100% 1px,
+    100% 1px;
+}
+/* Ruled message field. Each rule is the last pixel of a line box: the line
+   height and the rule spacing are the same rem value, there is no vertical
+   padding, and the background scrolls with the text (attachment: local), so
+   the text sits on the rules when it scrolls and at any zoom. */
+.contact-ruled {
+  --rule: 2rem;
+  display: block;
+  width: 100%;
+  min-height: calc(var(--rule) * 5);
+  border: 0;
+  padding: 0;
+  resize: vertical;
+  font-size: 0.9375rem;
+  line-height: var(--rule);
+  color: var(--color-foreground);
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--rule) - 1px),
+    #4a423a calc(var(--rule) - 1px)
+  );
+  background-size: 100% var(--rule);
+  background-attachment: local;
+}
+.contact-ruled:focus {
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--rule) - 1px),
+    rgb(221 148 165 / 0.45) calc(var(--rule) - 1px)
+  );
+}
+
+/* Form states: the sent check draws itself once and the error text fades
+   in. Neither repeats. */
+@keyframes contact-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes contact-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-check polyline {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: contact-check-draw 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms
+      forwards;
+  }
+  .contact-error {
+    animation: contact-fade-in 260ms ease-out both;
+  }
+}
+
+/* Soft entrance of blocks below the fold (see lib/use-reveal.ts). The state
+   only exists after JavaScript has run and only when motion is welcome; only
+   opacity and transform change, so the layout never moves. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 520ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  /* A keyboard user who tabs into a block before it is revealed sees it. */
+  [data-reveal="pending"]:focus-within {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0ms;
+  }
+}
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* The hero's G: behind the headline and fainter than the other letters. */
+.hero .section-letter > span {
+  opacity: 0.035;
+}
+
+/* Small screens: three phone screens in a fan, Libra in front. */
+.hero-fan {
+  --fan-scale: 0.92;
+  margin-top: 1rem;
+}
+.hero-fan__screens {
+  position: relative;
+  height: calc(16.75rem * var(--fan-scale));
+}
+.hero-fan__screen {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.55);
+}
+.hero-fan__screen[data-frame="phone"] {
+  border: calc(5px * var(--fan-scale)) solid #07080c;
+  border-radius: calc(1.25rem * var(--fan-scale));
+  outline: 1px solid rgb(255 255 255 / 0.14);
+}
+/* No phone view: a crop of the desktop screen, without a phone frame. */
+.hero-fan__screen[data-frame="crop"] {
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: calc(0.875rem * var(--fan-scale));
+}
+.hero-fan__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.hero-fan__screen[data-position="center"] {
+  left: 50%;
+  z-index: 3;
+  width: calc(7.5rem * var(--fan-scale));
+  height: calc(16.25rem * var(--fan-scale));
+  transform: translateX(-50%);
+}
+.hero-fan__screen[data-position="left"],
+.hero-fan__screen[data-position="right"] {
+  width: calc(6.5rem * var(--fan-scale));
+  height: calc(14rem * var(--fan-scale));
+}
+.hero-fan__screen[data-position="left"] {
+  left: calc(50% - 7.6rem * var(--fan-scale));
+  z-index: 1;
+  transform: rotate(-9deg);
+  transform-origin: bottom right;
+}
+.hero-fan__screen[data-position="right"] {
+  right: calc(50% - 7.6rem * var(--fan-scale));
+  z-index: 2;
+  transform: rotate(9deg);
+  transform-origin: bottom left;
+}
+/* The three names share one colour, so they have the same contrast. */
+/* Above the screens, whose shadows would otherwise dim the names. */
+.hero-fan__names {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  margin-top: 0.25rem;
+}
+.hero-fan__name {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-foreground);
+}
+.hero-fan__name:hover {
+  color: var(--color-accent);
+}
+/* Short phones (360×640): a smaller headline and tighter gaps, so the screens
+   and Libra's name show without scrolling. */
+@media (max-width: 1023.98px) and (max-height: 720px) {
+  .hero {
+    padding-top: 4.75rem;
+    padding-bottom: 2rem;
+  }
+  .hero-eyebrow {
+    margin-bottom: 0.625rem;
+    row-gap: 0.125rem;
+  }
+  .hero-title {
+    font-size: 2.25rem;
+  }
+  .hero-quick {
+    margin-top: 0.75rem;
+  }
+  .hero-fan {
+    --fan-scale: 0.62;
+    margin-top: 0.5rem;
+  }
+  .hero-fan__names {
+    margin-top: -0.375rem;
+  }
+}
+
+/* Desktop: the three covers overlap in the right column. Sizes are in cqw, a
+   share of the column's width, so the composition keeps its shape. */
+.hero-showcase-wrap {
+  container-type: inline-size;
+}
+.hero-showcase {
+  --lab: 3rem;
+  position: relative;
+  height: calc(2 * var(--lab) + 82.25cqw);
+}
+.hero-shot {
+  position: absolute;
+}
+.hero-shot[data-project="libra"] {
+  top: calc(var(--lab) + 17cqw);
+  left: 0;
+  z-index: 2;
+  width: 76cqw;
+}
+/* Sits on Libra's top edge, above its phone. */
+.hero-shot[data-project="obsidian-library"] {
+  top: 0;
+  right: 0;
+  z-index: 3;
+  width: 40cqw;
+}
+/* Sits on Libra's bottom edge, below its phone. */
+.hero-shot[data-project="la-central"] {
+  top: calc(var(--lab) + 58.5cqw);
+  right: 0;
+  z-index: 3;
+  width: 38cqw;
+}
+.hero-shot:hover,
+.hero-shot:focus-within {
+  z-index: 10;
+}
+.hero-shot__link {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.75rem;
+}
+.hero-shot[data-project="obsidian-library"] .hero-shot__link {
+  flex-direction: column-reverse;
+}
+.hero-shot__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+.hero-shot__frame {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 200ms;
+}
+.hero-shot__frame picture {
+  display: block;
+  height: 100%;
+}
+.hero-shot__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.hero-shot__link:hover .hero-shot__frame,
+.hero-shot__link:focus-visible .hero-shot__frame {
+  border-color: rgb(255 255 255 / 0.35);
+}
+.hero-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-top: 0.625rem;
+}
+.hero-shot[data-project="libra"] .hero-label {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.75rem;
+  max-width: 52cqw;
+}
+.hero-shot[data-project="obsidian-library"] .hero-label {
+  height: calc(var(--lab) - 0.625rem);
+  justify-content: flex-end;
+  margin: 0 0 0.625rem;
+}
+.hero-label__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.hero-label__tagline {
+  font-size: 0.8125rem;
+  color: var(--color-muted-foreground);
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+/* A soft entrance and a lift on hover, only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-shot {
+    animation: hero-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 90ms + 60ms);
+  }
+  .hero-fan__screens {
+    animation: hero-rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
+  }
+  .hero-shot__link:hover .hero-shot__frame,
+  .hero-shot__link:focus-visible .hero-shot__frame {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  /* The rule below only shortens transitions; the logo must not tilt at all. */
+  .header-brand:hover .brand-monogram svg {
+    transform: none;
   }
   *,
   *::before,

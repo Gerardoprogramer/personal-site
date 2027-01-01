@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
-import { projectDemo, projects, type Project } from "@/content/projects";
+import {
+  coverSrc,
+  projectDemo,
+  projects,
+  type Project,
+} from "@/content/projects";
 import { projectsContent, caseLabels } from "@/lib/i18n/projects.content";
 import { useTranslation } from "@/lib/i18n/context";
 import { ProjectImage } from "./ProjectImage";
@@ -80,7 +85,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       </header>
       {project.cover ? (
         <ProjectImage
-          src={project.cover.src}
+          src={coverSrc(project.cover, language)}
           alt={copy.coverAlt ?? project.name}
           width={project.cover.width}
           height={project.cover.height}
@@ -103,14 +108,14 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       <dl className="mt-8 grid gap-6 border-b border-border pb-8 sm:grid-cols-[1.3fr_1fr_auto]">
         {copy.role && (
           <div>
-            <dt className="eyebrow mb-2 text-muted-foreground">
+            <dt className="meta mb-2">
               {labels.role}
             </dt>
             <dd className="max-w-sm text-sm leading-relaxed">{copy.role}</dd>
           </div>
         )}
         <div>
-          <dt className="eyebrow mb-2 text-muted-foreground">
+          <dt className="meta mb-2">
             {labels.status}
           </dt>
           <dd className="text-sm leading-relaxed">
@@ -123,7 +128,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           </dd>
         </div>
         <div>
-          <dt className="eyebrow mb-2 text-muted-foreground">{labels.year}</dt>
+          <dt className="meta mb-2">{labels.year}</dt>
           <dd className="text-sm">{project.year}</dd>
         </div>
       </dl>
@@ -166,7 +171,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       {project.gallery && copy.images && (
         <div className="mb-16">
           {copy.galleryNote && (
-            <p className="eyebrow mb-5 text-muted-foreground">
+            <p className="meta mb-5">
               {copy.galleryNote}
             </p>
           )}
@@ -273,7 +278,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           href={href({ page: "project", slug: next.slug })}
           className="group"
         >
-          <p className="eyebrow mb-3 text-muted-foreground">{labels.next}</p>
+          <p className="meta mb-3">{labels.next}</p>
           <span className="inline-flex items-center gap-3 font-display text-3xl group-hover:text-accent">
             {next.name}
             <FiArrowUpRight aria-hidden="true" className="size-6 shrink-0" />

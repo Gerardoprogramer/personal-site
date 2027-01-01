@@ -12,7 +12,7 @@ Its identity is fixed. Changes to the code must leave these as they are:
 
 - dark, editorial theme;
 - serif headline, monospaced labels;
-- large decorative letters behind the sections;
+- large decorative letters behind the sections, which spell GERARDO in page order;
 - the headline "Del problema real al software que lo resuelve", its second line in the accent color (one color, no gradient);
 - a sober, honest tone: every case study has a "Current scope" section that says what is missing;
 - both languages, with the same content;
@@ -321,3 +321,46 @@ Nota sobre el método: el `resize_window` de la extensión de Chrome no cambió 
 **Deployment.** Vercel, from `master`. The canonical host is `https://www.gerardomartinez.dev`. The domain without `www` redirects to it with a 308 issued by Vercel, so an old URL on that host takes two hops: that 308, then the site's 307.
 
 **Reverting.** Each stage of the migration is one merged pull request: `git revert -m 1 <merge commit>` on a new branch, then a pull request. Because the redirects are 307, browsers keep none of them. Not verified: whether Vercel's Instant Rollback is available on this account.
+
+## 13. Logo and icons (2026-12-31, redesign F2)
+
+The logo is a guanacaste tree, the national tree of Costa Rica, drawn in one ink on a 32×32 grid: a wide canopy with a domed centre and foliage groups underneath, and a short trunk that opens into three branches. It replaced a hexagon around the letter G. The decorative letters behind the sections are a separate element and stay.
+
+| File | Content |
+| --- | --- |
+| `components/layout/header/Logo.tsx` | The tree, inline, in the accent colour. The link keeps its accessible name (`header.logoLabel`); the symbol is `aria-hidden` |
+| `app/icon.svg` | Favicon for browsers that use SVG. A media query inside the file swaps in a version drawn pixel by pixel when the icon is 24px or smaller, and the ink follows the browser's colour scheme (`#6e1f30` light, `#dd94a5` dark) |
+| `app/favicon.ico` | 16px (the pixel version), 32px and 48px, in `#c25b78`: one ink with at least 2.9:1 on light and dark tabs, because an ICO cannot follow the colour scheme |
+| `public/apple-icon.png`, `public/icon.png` | 180px and 512px, the tree on the dark background |
+| `public/og-image.svg`, `og-image.png`, `og-image-en.png` | The tree beside the wordmark, and the same tree large and faint (opacity 0.045) on the right as the background, ending above the bottom rule. The PNGs are renders of the SVG; the English one swaps the tagline and the role ("Full Stack Developer" instead of "Desarrollador Full Stack") |
+
+The URLs of the icons and Open Graph images carry a version (`?v=gm-2`, `?v=portfolio-4`) so that browsers and social networks fetch the new files. Raise it when the files change.
+
+Not verified: whether each browser applies the size media query inside a favicon. It works when the SVG is drawn as an image at 16px; the ICO carries the pixel version for the browsers that use it.
+
+## 14. Hero (2026-12-31, redesign F3)
+
+The hero keeps the headline, the buttons to the projects, contact and résumé, and the availability line. Beside the headline it shows the three featured projects, each a link to its case study (`components/sections/HeroProjects.tsx`).
+
+- **Desktop (1024px and up):** the three covers overlap in the right column. Libra is the largest; Obsidian Library sits on its top corner and La Central on its bottom corner, neither covering Libra's phone. Sizes are in container units (`cqw`) so the composition keeps its shape at every width. Labels sit outside the screenshots. Hover or keyboard focus brings a cover to the front.
+- **Small screens:** availability and the résumé button sit right under the headline. Below them, three phone screens in a fan, Libra in front, with the project names underneath as the links for keyboards and screen readers (the screens are the same links for touch, hidden from both). La Central has no phone screenshot, so its cover is cropped without a phone frame. Short screens (720px tall or less) get a smaller headline and fan.
+- **Images:** Libra's cover is the desktop LCP (`loading="eager"`, `fetchPriority="high"`). A `<picture>` gives screens below 1024px a 1×1 GIF instead, so a phone does not download the desktop covers. The fan's images are lazy and sit in a `display: none` block on desktop, so a desktop browser does not download them.
+- **Motion:** a soft rise on entry and a small lift on hover, only with `prefers-reduced-motion: no-preference`.
+
+The hero keeps its letter G, so the section letters still spell GERARDO in page order (hero, projects, experience, about, stack, services, contact). In the hero it sits at the top left, behind the eyebrow and the headline, on the text side, so it never crosses the project images: on desktop they start in the right column, on small screens the fan starts below the résumé button. It is fainter than the other letters (opacity 0.035 instead of 0.06, or 0.05 on small screens) and sits behind the text (`z-index: -1`), so it barely changes the contrast of the text over it.
+
+## 15. Motion (2026-12-31, redesign F7)
+
+Four small animations, each played once. There are no loops, no parallax and no scroll control. Every one of them needs `prefers-reduced-motion: no-preference`, and only opacity, transform or background-size change, so the layout never moves (CLS 0).
+
+- **Soft entrance of blocks** (`lib/use-reveal.ts`): section headers and project cards fade up 12px when they scroll into view. The server HTML has no reveal state, so the content shows when JavaScript fails. After hydration, only blocks still below the viewport are hidden; blocks in or above it (deep links, restored scroll) are never hidden. React never renders `data-reveal`, so writing it does not fight hydration. A block that gets keyboard focus before it is revealed shows at once, and print always shows everything. The hero has no entrance of this kind, so the LCP does not change (/es mobile 912 ms, desktop 252 ms).
+- **Project cards:** keyboard focus moves the cover, the image and the arrows as hover does (`group-focus-visible:`).
+- **Contact form:** the field's accent line grows from the left on focus, the "sent" check draws itself once, and the error text fades in.
+- **Direct contact rows:** the arrow moves a little and turns pink on hover and on focus.
+
+## 16. Closing pages (2026-12-31, redesign F8)
+
+- **Footer:** the tree, the name in the serif, the role, and the availability line from the contact section. Then the sections and the direct channels in sans at 14px (they were mono at 12px, in lowercase). It links to the privacy policy. GitHub and LinkedIn stay as round icons; email and WhatsApp appear once, in the channel list. On small screens the sections sit in two columns. Every link is 44px tall on touch screens.
+- **Privacy policy:** the same voice as the case studies. The title column sits beside the text on wide screens, and the headings are in the serif. The body text is 16px instead of 14px.
+- **404:** `app/global-not-found.tsx` is bilingual, so Spanish and English sit in two columns on wide screens and share rows (subgrid), which lines up their buttons. It has one `h1`, and each half has its own `lang`. Lighthouse does not audit pages that answer 404.
+- **Small text:** the theme sets `text-xs` to 13px. After this phase the only text under 13px is the mobile dock (12px labels under icons, as in a tab bar; they must fit five items at 360px).

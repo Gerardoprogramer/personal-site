@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTranslation } from "@/lib/i18n/context";
+import { TreeMark } from "@/components/shared/TreeMark";
 
 export function Logo() {
   const { href, t } = useTranslation();
@@ -12,14 +13,7 @@ export function Logo() {
       className="header-brand"
     >
       <span className="brand-monogram" aria-hidden="true">
-        <svg viewBox="0 0 40 44" fill="none">
-          <path
-            d="M20 2 37.3 12v20L20 42 2.7 32V12Z"
-            stroke="currentColor"
-            strokeWidth="1"
-          />
-        </svg>
-        <span>G</span>
+        <TreeMark />
       </span>
       <span className="brand-name">
         gerardo<span className="text-accent">.mm</span>

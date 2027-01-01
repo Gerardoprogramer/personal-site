@@ -10,8 +10,9 @@ export interface ImageText {
 
 export interface ProjectContent {
   category: string;
+  // Short line under the project's image in the home hero.
+  tagline?: string;
   // Appended to "NN / Name" on the home card when set.
-  cardLabel?: string;
   summary: string;
   headline: string;
   introduction: string;
@@ -161,7 +162,7 @@ export const projectsContent: Record<
   es: {
     libra: {
       category: "Proyecto personal · Publicado",
-      cardLabel: "PROYECTO PERSONAL · PUBLICADO",
+      tagline: "Biblioteca digital de clásicos",
       summary:
         "Biblioteca digital bilingüe de literatura clásica: catálogo, lector por capítulos y progreso de lectura que se conserva aunque el texto cambie.",
       headline: "Libros clásicos. Lectura que no pierde el lugar.",
@@ -169,7 +170,7 @@ export const projectsContent: Record<
         "Biblioteca digital bilingüe de literatura clásica: catálogo, lector por capítulos y progreso de lectura que se conserva aunque el texto cambie.",
       status: "Publicado",
       coverAlt:
-        "Lector de Libra mostrando el capítulo I de Alice's Adventures in Wonderland, de Lewis Carroll",
+        "Catálogo de Libra en escritorio con las portadas de cinco clásicos y, en un móvil, el lector en tema sepia abierto en el capítulo I de Alice's Adventures in Wonderland",
       challengeBody:
         "Libra es una biblioteca digital en español e inglés para leer literatura clásica. Los textos provienen de Project Gutenberg y son de dominio público en Estados Unidos. Lo construí como un producto completo: catálogo, autores, categorías, lector por capítulos, cuentas, progreso sincronizado y un flujo editorial para incorporar libros sin romper lo ya publicado.",
       decisions: [
@@ -224,6 +225,7 @@ export const projectsContent: Record<
     },
     "obsidian-library": {
       category: "Proyecto personal · Aplicación web",
+      tagline: "Préstamos, membresías y pagos",
       summary:
         "Una biblioteca para lectores y administradores: catálogo, préstamos, reservas y membresías con pagos mediante Stripe.",
       headline: "Una biblioteca. Todo un producto detrás.",
@@ -272,6 +274,7 @@ export const projectsContent: Record<
     },
     "la-central": {
       category: "Desarrollo a medida · ERP + POS",
+      tagline: "ERP y punto de venta a medida",
       summary:
         "Ventas, inventario, caja, compras y fiado en una instalación local compartida por varias cajas.",
       headline: "Software a la medida de un negocio real.",
@@ -385,7 +388,7 @@ export const projectsContent: Record<
   en: {
     libra: {
       category: "Personal project · Live",
-      cardLabel: "PERSONAL PROJECT · LIVE",
+      tagline: "Digital library of classics",
       summary:
         "Bilingual digital library of classic literature: catalog, chapter reader, and reading progress that survives text edits.",
       headline: "Classic books. Reading that keeps your place.",
@@ -393,7 +396,7 @@ export const projectsContent: Record<
         "Bilingual digital library of classic literature: catalog, chapter reader, and reading progress that survives text edits.",
       status: "Live",
       coverAlt:
-        "Libra's reader showing chapter I of Alice's Adventures in Wonderland by Lewis Carroll",
+        "Libra's catalog on desktop with the covers of five classics and, on a phone, the reader in its sepia theme open at chapter I of Alice's Adventures in Wonderland",
       challengeBody:
         "Libra is a digital library in Spanish and English for reading classic literature. The texts come from Project Gutenberg and are in the public domain in the United States. I built it as a complete product: catalog, authors, categories, chapter reader, accounts, synced progress and an editorial workflow for adding books without breaking what is already published.",
       decisions: [
@@ -448,6 +451,7 @@ export const projectsContent: Record<
     },
     "obsidian-library": {
       category: "Personal project · Web application",
+      tagline: "Loans, memberships and payments",
       summary:
         "A library for readers and administrators: a catalog, loans, reservations and memberships with Stripe payments.",
       headline: "A library. A whole product behind it.",
@@ -496,6 +500,7 @@ export const projectsContent: Record<
     },
     "la-central": {
       category: "Custom software · ERP + POS",
+      tagline: "Custom ERP and point of sale",
       summary:
         "Sales, inventory, cash management, purchasing and customer credit in one local installation shared by multiple registers.",
       headline: "Software shaped around a real business.",

@@ -13,11 +13,25 @@ const root = process.cwd();
 const publicPath = (url: string) =>
   join(root, "public", decodeURIComponent(url.split("?")[0]));
 
-// Width and height from the IHDR chunk of a PNG file.
-function pngSize(file: string) {
-  const header = readFileSync(file).subarray(0, 24);
-  expect(header.subarray(1, 4).toString("latin1"), file).toBe("PNG");
-  return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
+// Width and height from the IHDR chunk of a PNG file, or from the first
+// start-of-frame marker of a JPEG file.
+function imageSize(file: string) {
+  const data = readFileSync(file);
+  if (data[0] === 0xff && data[1] === 0xd8) {
+    let offset = 2;
+    while (offset < data.length) {
+      const marker = data[offset + 1];
+      const length = data.readUInt16BE(offset + 2);
+      // SOF0 to SOF15, except DHT (C4), JPG (C8) and DAC (CC).
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return { width: data.readUInt16BE(offset + 7), height: data.readUInt16BE(offset + 5) };
+      }
+      offset += 2 + length;
+    }
+    throw new Error(`${file}: no JPEG frame header`);
+  }
+  expect(data.subarray(1, 4).toString("latin1"), file).toBe("PNG");
+  return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
 }
 
 // "/projects/…" image paths written as string literals in a component.
@@ -35,14 +49,23 @@ describe("project covers (content/projects.ts)", () => {
     expect(withCover.map((p) => p.slug)).toEqual(projects.map((p) => p.slug));
   });
 
-  it.each(withCover.map((p) => [p.slug, p.cover!] as const))(
-    "%s: the file exists with the declared size",
-    (_slug, cover) => {
-      const file = publicPath(cover.src);
-      expect(existsSync(file), cover.src).toBe(true);
-      expect(pngSize(file)).toEqual({ width: cover.width, height: cover.height });
-    },
+  // A cover may have one file per language; every one must exist.
+  // The phone screenshots and the Explorations detail image are checked the
+  // same way.
+  const files = projects.flatMap((p) =>
+    [p.cover, p.phone, p.detail].flatMap((image) => {
+      if (!image) return [];
+      const sources =
+        typeof image.src === "string" ? [image.src] : Object.values(image.src);
+      return sources.map((src) => [p.slug, src, image] as const);
+    }),
   );
+
+  it.each(files)("%s: %s exists with the declared size", (_slug, src, cover) => {
+    const file = publicPath(src);
+    expect(existsSync(file), src).toBe(true);
+    expect(imageSize(file)).toEqual({ width: cover.width, height: cover.height });
+  });
 });
 
 describe("gallery images (content/projects.ts)", () => {
@@ -56,7 +79,7 @@ describe("gallery images (content/projects.ts)", () => {
   it.each(shots)("%s: %s exists with the declared size", (_slug, src, file) => {
     const path = publicPath(src);
     expect(existsSync(path), src).toBe(true);
-    expect(pngSize(path)).toEqual({ width: file.width, height: file.height });
+    expect(imageSize(path)).toEqual({ width: file.width, height: file.height });
   });
 
   it.each(["es", "en"] as const)(
@@ -81,8 +104,8 @@ describe("images named in the case study components", () => {
 
   it("finds the images these components use", () => {
     expect(components.flatMap(imagePathsIn).sort()).toEqual([
-      "/projects/selvatica-experiences.png",
-      "/projects/selvatica-mobile.png",
+      "/projects/selvatica-experiences.jpg",
+      "/projects/selvatica-mobile.jpg",
     ]);
   });
 
@@ -108,6 +131,6 @@ describe("default Open Graph images (lib/seo.ts)", () => {
   it.each(["es", "en"] as const)("the %s image exists and is 1200 by 630", (lang) => {
     const file = publicPath(defaultOgImage(lang));
     expect(existsSync(file), defaultOgImage(lang)).toBe(true);
-    expect(pngSize(file)).toEqual({ width: 1200, height: 630 });
+    expect(imageSize(file)).toEqual({ width: 1200, height: 630 });
   });
 });

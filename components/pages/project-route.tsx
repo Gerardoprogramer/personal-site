@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProject } from "@/content/projects";
+import { coverSrc, getProject } from "@/content/projects";
 import { projectsContent } from "@/lib/i18n/projects.content";
 import type { Language } from "@/lib/i18n/lang";
 import { ProjectCaseStudy } from "@/components/projects/ProjectCaseStudy";
@@ -62,7 +62,7 @@ export async function projectMetadata(
       ...(project.cover && {
         images: [
           {
-            url: project.cover.src,
+            url: coverSrc(project.cover, lang),
             width: project.cover.width,
             height: project.cover.height,
             alt: copy.coverAlt ?? project.name,
@@ -74,7 +74,7 @@ export async function projectMetadata(
       card: "summary_large_image",
       title: project.name,
       description: copy.summary,
-      ...(project.cover && { images: [project.cover.src] }),
+      ...(project.cover && { images: [coverSrc(project.cover, lang)] }),
     },
   };
 }

@@ -12,7 +12,12 @@ export interface ProjectImageFile {
   height: number;
 }
 
-export interface ProjectCover extends ProjectImageFile {
+export interface ProjectCover {
+  // One file, or one per site language when the screenshot shows text in
+  // the visitor's language. Every file has the same size.
+  src: string | Record<Language, string>;
+  width: number;
+  height: number;
   // Key of the cover's caption and long description in the project's
   // `images` text (lib/i18n/projects.content.ts), when it has them.
   id?: string;
@@ -29,6 +34,8 @@ export interface ProjectShot extends ProjectImageFile {
 export interface Project {
   slug: ProjectSlug;
   name: string;
+  // Used where space is short, such as the names under the hero's phones.
+  shortName?: string;
   year: string;
   color: string;
   surface: string;
@@ -38,6 +45,14 @@ export interface Project {
   // Missing while the screenshot is pending: the image slot then shows a
   // placeholder in development and is left out in production.
   cover?: ProjectCover;
+  // Phone screenshot: in the home hero on small screens (featured projects)
+  // and in the Explorations card. Missing when the project has no phone view:
+  // the hero then crops the cover, without a phone frame, so it does not pass
+  // a desktop screen off as a phone one.
+  phone?: ProjectCover;
+  // A third image for the Explorations card on the home page, beside the cover
+  // and the phone screenshot.
+  detail?: ProjectCover;
   // Screenshots shown together after the design decisions.
   gallery?: ProjectShot[];
   stack: string[];
@@ -54,7 +69,25 @@ export const projects: Project[] = [
     color: "#aebce6",
     surface: "#141927",
     tier: "featured",
-    cover: { src: "/projects/libra-cover.png", width: 1440, height: 900 },
+    // Composed from the live demo browsed as a guest: catalog on desktop and
+    // the sepia reader on a phone. No account or personal data appears.
+    cover: {
+      src: {
+        es: "/projects/libra-cover-es.png",
+        en: "/projects/libra-cover-en.png",
+      },
+      width: 2880,
+      height: 1800,
+    },
+    // The demo's catalog as a guest, 390 px wide at 2x.
+    phone: {
+      src: {
+        es: "/projects/libra-mobile-es.png",
+        en: "/projects/libra-mobile-en.png",
+      },
+      width: 780,
+      height: 1688,
+    },
     // Versions from Libra's package.json (next 16.4.3, react 19.2.8).
     stack: [
       "Next.js 16",
@@ -136,11 +169,14 @@ export const projects: Project[] = [
   {
     slug: "obsidian-library",
     name: "Obsidian Library",
+    shortName: "Obsidian",
     year: "2026",
     color: "#dfb978",
     surface: "#211b13",
     tier: "featured",
     cover: { src: "/projects/obsidian-library.png", width: 1440, height: 900 },
+    // The demo's landing page, 390 px wide at 2x. The demo is in Spanish only.
+    phone: { src: "/projects/obsidian-mobile.png", width: 780, height: 1688 },
     stack: [
       "Next.js",
       "TypeScript",
@@ -168,7 +204,13 @@ export const projects: Project[] = [
     color: "#c7c59b",
     surface: "#1b211c",
     tier: "exploration",
-    cover: { src: "/projects/selvatica-cover.png", width: 1440, height: 1000 },
+    // Captured from the live demo at 2x without its scrollbar. The demo is in
+    // Spanish only, so both site languages use the same files.
+    cover: { src: "/projects/selvatica-cover.jpg", width: 2880, height: 2000 },
+    phone: { src: "/projects/selvatica-mobile.jpg", width: 780, height: 1688 },
+    // The hot spring photo from the demo's experiences section, cropped from
+    // its 1600×1000 original so it stays sharp.
+    detail: { src: "/projects/selvatica-agua.jpg", width: 820, height: 1000 },
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
     demo: "https://selvatica.gerardomartinez.dev",
     repositories: [
@@ -187,6 +229,10 @@ export const explorationProjects = projects.filter(
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+
+export function coverSrc(cover: ProjectCover, language: Language) {
+  return typeof cover.src === "string" ? cover.src : cover.src[language];
 }
 
 export function projectDemo(project: Project, language: Language) {

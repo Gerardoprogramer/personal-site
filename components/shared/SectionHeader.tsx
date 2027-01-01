@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useReveal } from "@/lib/use-reveal";
 
 // Title sizes: "lg" for the main sections, "md" for the rest, and "md-fixed"
 // when the "md" desktop size must also hold on mobile.
@@ -30,9 +33,13 @@ export function SectionHeader({
   compact = false,
   className,
 }: Props) {
+  const ref = useReveal<HTMLDivElement>();
   const layout = align === "center" ? "mx-auto max-w-2xl text-center" : "";
   return (
-    <div className={[layout, className].filter(Boolean).join(" ") || undefined}>
+    <div
+      ref={ref}
+      className={[layout, className].filter(Boolean).join(" ") || undefined}
+    >
       <p className={`eyebrow ${compact ? "mb-3" : "mb-4"}`}>
         {index} / {eyebrow}
       </p>
