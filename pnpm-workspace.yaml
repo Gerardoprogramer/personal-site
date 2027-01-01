@@ -46,7 +46,9 @@ overrides:
   # >=6.3.2.
   semver@^6: ^6.3.2
 
-# Advisories ignored by ID, never the whole audit. Review on 2027-01-31.
+# Advisories ignored by ID, never the whole audit. Reviewed on 2027-01-01
+# (still no reachable fix: html-to-text 10.0.1 is the latest and pins
+# htmlparser2 ^10.1.0, which uses domutils 3.x). Review again on 2027-01-31.
 auditConfig:
   ignoreGhsas:
     # domutils <=4.0.2, via react-email > @react-email/render > html-to-text >

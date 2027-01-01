@@ -63,3 +63,96 @@ Medido en el navegador: color compuesto con opacidades sobre el fondo real.
 - Cabeceras de seguridad presentes; sin `X-Powered-By`.
 - Banner de cookies visible con `localStorage` vacío; ninguna petición a Google antes de elegir.
 - Lint, tipos, 297 tests y smoke (12 páginas, 41 redirecciones, 300 enlaces) en verde.
+
+## Repaso final de la F8 (2027-01-01, `portfolio-2027` en `702b7be`)
+
+### Línea base nueva
+
+Lighthouse 13.6.0, móvil (simulate), `next start` local, n = 5. Mediana [mín–máx].
+
+| Página | LCP (ms) | CLS | TBT (ms) | Rend. | A11y | SEO | Buenas prácticas |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `/es` | 924 [914–1692] | 0 | 81 [40–131] | 100 | 100 | 100 | 100 |
+| `/en` | 1684 [911–1696] | 0 | 75 [40–99] | 99 | 100 | 100 | 100 |
+| `/es/proyectos/libra` | 3212 [3197–3322] | 0 | 75 [27–110] | 93 | 100 | 100 | 100 |
+| `/es/proyectos/la-central` | 913 [909–914] | 0 | 85 [39–122] | 100 | 100 | 100 | 100 |
+| `/es/proyectos/obsidian-library` | 761 [759–761] | 0 | 36 [30–102] | 100 | 100 | 100 | 100 |
+| `/es/proyectos/selvatica` | 3483 [3352–3634] | 0 | 87 [30–103] | 90 | 100 | 100 | 100 |
+| `/es/privacidad` | 760 [760–763] | 0 | 39 [28–100] | 100 | 100 | 100 | 100 |
+
+Escritorio (`--preset=desktop`), n = 5: `/es` 255 ms [250–282], `/en` 253 ms [251–254], `/es/proyectos/libra` 691 ms [665–706], `/es/proyectos/selvatica` 722 ms [703–799]. Rendimiento 100 en las cuatro.
+
+### Inicio en móvil: pasadas de unos 1,7 s
+
+En `/es` y `/en`, algunas pasadas dan unos 1690 ms en vez de unos 912 ms. El valor se mueve junto con el FCP, y el elemento LCP es la G decorativa del hero (`div.section-letter > span`).
+
+- **Cuándo pasa:** aparece desde que la G volvió al hero en la F3. Medido en la misma máquina con 7 pasadas por página:
+
+  | Estado | Pasadas lentas (`/en`, `/es`) |
+  | --- | --- |
+  | `master` (`20fae45`) | 0 de 7 y 0 de 7 |
+  | F7 (`e76715b`) | 1 de 7 y 1 de 7 |
+  | Este repaso | 3 a 4 de 7 |
+
+- **Las pasadas lentas no cargan nada distinto:** piden los mismos recursos que las rápidas. El pintado observado sin limitación tampoco cambia: unos 450 ms.
+- **La causa probable está en la simulación:** en algunas pasadas, el trabajo de JavaScript empieza justo antes del primer pintado. Lighthouse lo cuenta y, al simular la CPU lenta, lo multiplica por 4.
+- **Probado y descartado:** diferir la primera tarjeta de Proyectos, que hoy se precarga, no cambió nada (`/en` 1685 ms, `/es` 912 ms, 7 pasadas).
+- **Pendiente:** sigue por debajo del máximo de 2,5 s. Se revisa junto con la excepción de abajo.
+
+### Excepción aceptada: LCP móvil de Libra y Selvática
+
+**Decisión (2027-01-01):** se acepta que en Lighthouse móvil queden en unos 3,4 s, por encima del máximo de 2,5 s, para no cambiar el diseño de los casos de estudio. Se revisa después del lanzamiento con datos de campo (PageSpeed Insights / CrUX).
+
+**Medición antes de decidir:** 5 pasadas en `e76715b`, móvil.
+
+| Página | LCP | Elemento LCP |
+| --- | --- | --- |
+| Libra | 3417 ms [3294–3624] | portada |
+| Selvática | 3347 ms [3280–3577] | portada |
+| La Central | 910 ms | texto |
+| Obsidian | 760 ms | texto |
+
+**Causa:**
+- La portada pesa 24–33 KB y, sin limitación, llega en unos 120 ms.
+- Cuando el LCP es una imagen, la simulación de red lenta de Lighthouse cuenta casi todo lo que se descarga antes del pintado observado. Son unos 190 KB de JavaScript (118 KB de React y Next) y 109 KB de fuentes precargadas.
+- En La Central y Obsidian el párrafo de introducción es más grande que la parte visible de la portada. Por eso su LCP es texto.
+
+**Opciones probadas (3 pasadas, revertidas):**
+
+| Opción | Resultado | Por qué se descarta |
+| --- | --- | --- |
+| Fuentes sin precarga | Libra 3346 ms; el CLS de `/es` sube a 0,197 | Empeora el CLS |
+| Portada con `preload` y `fetchPriority="high"` | Libra 3606 ms, Selvática 3427 ms | Empeora el LCP |
+| Ficha (estado y año) antes de la portada en móvil | Libra 913 ms, Selvática 762 ms | Cambia el diseño |
+
+- **Opción no probada:** pasar el caso de estudio a componente de servidor y reducir las fuentes. Se estima que no basta, porque React y Next ya pesan 118 KB.
+
+### Comprobado a mano
+
+- **Idioma y URLs:** `curl` da los mismos resultados que en la línea base.
+  - `/` redirige con 307, `Cache-Control: private, no-store` y `Vary: Cookie, Accept-Language`.
+  - `Accept-Language: en` lleva a `/en`. La cookie `language` manda sobre `Accept-Language`.
+  - `/?lang=en` escribe la cookie `language=en` (un año, `SameSite=Lax`).
+  - `/en/proyectos/libra` redirige con 307 a `/en/projects/libra`.
+- **Seguridad:**
+  - Las cabeceras siguen presentes y no hay `X-Powered-By`. La CSP sigue en modo `Report-Only`, como antes del rediseño.
+  - `/es` no envía `Set-Cookie`.
+  - `GET /api/contact` responde 405.
+- **SEO:** en las 10 páginas indexables, título, descripción, canonical en `www`, 5 enlaces hreflang, `lang`, Open Graph con `og:image:alt` y Twitter `summary_large_image`. El sitemap tiene 12 URL.
+  - Las imágenes OG de los casos de estudio son sus portadas (1,44:1 a 1,78:1). LinkedIn y X las recortan a unos 1,91:1.
+  - La OG del inicio mide 1200×630.
+- **Cookies:** con `localStorage` vacío aparece el banner y no hay peticiones a Google antes de elegir. Tras «Rechazar» y recargar sigue sin haber peticiones ni cookies.
+- **Formulario:** en la F7 se probaron los estados de enviado y error con `fetch` simulado, sin peticiones reales. El envío real sigue pendiente de confirmar las variables de Vercel.
+- **Pruebas:** smoke con 12 páginas, 41 redirecciones y 330 enlaces internos. Lint, tipos y 306 tests en verde.
+
+### Alertas ignoradas (`auditConfig.ignoreGhsas`)
+
+Revisadas el 2027-01-01. Siguen sin una corrección alcanzable.
+
+- Las seis afectan a `domutils` <= 4.0.2 y se corrigen en 4.1.0.
+- La cadena es `react-email` > `@react-email/render` > `html-to-text` > `htmlparser2` > `domutils`:
+  - `html-to-text` 10.0.1, la última versión, pide `htmlparser2` ^10.1.0.
+  - `htmlparser2` 10.1.0 pide `domutils` ^3.2.2, y la última versión 3.x es la 3.2.2.
+  - Solo `htmlparser2` 12 usa `domutils` ^4.
+- `react-email` 6.11.24 y `@react-email/render` 2.3.3 no cambian la cadena.
+- Forzar `domutils` 4 sería un salto de versión mayor dentro de una dependencia que no lo declara. El análisis de riesgo de `pnpm-workspace.yaml` sigue igual.
