@@ -119,7 +119,7 @@ export const Contact = () => {
                 >
                   <Icon aria-hidden="true" className="size-4.5 text-accent" />
                   <span className="min-w-0">
-                    <span className="block font-mono-tech text-[0.6875rem] uppercase tracking-[0.08em] text-muted-foreground">
+                    <span className="meta block">
                       {label}
                     </span>
                     <span className="mt-0.5 block break-words text-foreground group-hover:text-accent">

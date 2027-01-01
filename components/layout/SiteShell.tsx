@@ -40,7 +40,8 @@ export function SiteShell({
           <main id="main-content" className="flex-1">
             {children}
           </main>
-          <Footer />
+          {/* Evaluated on the server, at build time for static pages. */}
+          <Footer buildYear={new Date().getFullYear()} />
           <CookieConsent />
         </Provider>
       </body>

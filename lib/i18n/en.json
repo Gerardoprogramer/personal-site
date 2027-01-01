@@ -7,12 +7,9 @@
     "status": "Open to full-time roles and freelance projects"
   },
   "footer": {
-    "statusLabel": "status:",
-    "status": "available",
     "builtWith": "built with intent",
     "titleContact": "direct contact",
-    "titleNav": "navigation",
-    "descargar": "download"
+    "titleNav": "navigation"
   },
   "experience": {
     "4thewords": {
@@ -118,7 +115,7 @@
       },
       {
         "heading": "Cookies and local storage",
-        "body": "This site writes a single cookie of its own, \"language\", which remembers for one year the language you chose (es or en) so the site opens in that language next time. It is written when you switch language with the selector or open a link that states the language. Your choice about Analytics (accept or reject) is not stored in a cookie but in your browser's local storage, where it stays until you change it or clear the site's data. Google Analytics uses its own cookies only if you gave your consent. You can change your decision at any time from the \"cookie preferences\" link in the footer."
+        "body": "This site writes a single cookie of its own, \"language\", which remembers for one year the language you chose (es or en) so the site opens in that language next time. It is written when you switch language with the selector or open a link that states the language. Your choice about Analytics (accept or reject) is not stored in a cookie but in your browser's local storage, where it stays until you change it or clear the site's data. Google Analytics uses its own cookies only if you gave your consent. You can change your decision at any time from the \"Cookie preferences\" link in the footer."
       },
       {
         "heading": "Your rights",
@@ -129,10 +126,10 @@
   },
   "common": {
     "skipToContent": "Skip to content",
-    "backHome": "back to home",
+    "backHome": "Back to home",
     "viewResume": "View résumé",
     "newTab": "open in a new tab",
-    "cookiePreferences": "cookie preferences",
+    "cookiePreferences": "Cookie preferences",
     "sendEmail": "Send email"
   },
   "header": {
