@@ -82,22 +82,42 @@ Lighthouse 13.6.0, móvil (simulate), `next start` local, n = 5. Mediana [mín�
 
 Escritorio (`--preset=desktop`), n = 5: `/es` 255 ms [250–282], `/en` 253 ms [251–254], `/es/proyectos/libra` 691 ms [665–706], `/es/proyectos/selvatica` 722 ms [703–799]. Rendimiento 100 en las cuatro.
 
-### Inicio en móvil: pasadas de unos 1,7 s
+### Excepción aceptada: pasadas de unos 1,7 s en el inicio móvil
 
-En `/es` y `/en`, algunas pasadas dan unos 1690 ms en vez de unos 912 ms. El valor se mueve junto con el FCP, y el elemento LCP es la G decorativa del hero (`div.section-letter > span`).
+**Decisión (2027-01-01):** en `/es` y `/en` móvil, algunas pasadas de Lighthouse dan unos 1690 ms en vez de unos 910 ms. Se acepta como excepción sin cambiar nada, porque:
 
-- **Cuándo pasa:** aparece desde que la G volvió al hero en la F3. Medido en la misma máquina con 7 pasadas por página:
+- La causa no es la G.
+- No se encontró un arreglo pequeño que respete el diseño.
+- La mediana sigue cerca de 910 ms y el peor caso queda bajo el máximo de 2,5 s.
 
-  | Estado | Pasadas lentas (`/en`, `/es`) |
-  | --- | --- |
-  | `master` (`20fae45`) | 0 de 7 y 0 de 7 |
-  | F7 (`e76715b`) | 1 de 7 y 1 de 7 |
-  | Este repaso | 3 a 4 de 7 |
+Se revisa después del lanzamiento con datos de campo, junto con la excepción de los casos de estudio.
 
-- **Las pasadas lentas no cargan nada distinto:** piden los mismos recursos que las rápidas. El pintado observado sin limitación tampoco cambia: unos 450 ms.
-- **La causa probable está en la simulación:** en algunas pasadas, el trabajo de JavaScript empieza justo antes del primer pintado. Lighthouse lo cuenta y, al simular la CPU lenta, lo multiplica por 4.
-- **Probado y descartado:** diferir la primera tarjeta de Proyectos, que hoy se precarga, no cambió nada (`/en` 1685 ms, `/es` 912 ms, 7 pasadas).
-- **Pendiente:** sigue por debajo del máximo de 2,5 s. Se revisa junto con la excepción de abajo.
+**Síntoma:** el FCP sube junto con el LCP, unos 780 ms, mientras que el pintado observado sin limitación sigue en unos 450 ms. Las pasadas lentas piden los mismos recursos que las rápidas.
+
+**La G no es la causa:** mismo build, con y sin la G del hero, solo con pasadas con `benchmarkIndex` ≥ 2500 (se descartaron las hechas con la máquina cargada).
+
+| Build | `/es` | `/en` |
+| --- | --- | --- |
+| Con la G | mediana 910 ms, 3 de 10 lentas | mediana 911 ms, 3 de 10 lentas |
+| Sin la G | mediana 923 ms, 3 de 10 lentas | mediana 911 ms, 4 de 10 lentas |
+
+Sin la G, el elemento LCP pasa a ser el titular (`h1.hero-title`) y las pasadas lentas siguen saliendo igual.
+
+**Historial:** 7 pasadas por página en la misma máquina.
+
+| Estado | Pasadas lentas (`/en`, `/es`) |
+| --- | --- |
+| `master` (`20fae45`) | 0 de 7 y 0 de 7 |
+| F7 (`e76715b`) | 1 de 7 y 1 de 7 |
+| Este repaso | 3 a 4 de 7 |
+
+Tras el hero de la F3, antes de recuperar la G, hubo 0 de 10 en 5 pasadas por idioma. Las muestras son pequeñas; el cambio es gradual y no coincide con una sola fase.
+
+**Probado y descartado:**
+- Diferir la primera tarjeta de Proyectos, que hoy se precarga: 7 pasadas, `/en` 1685 ms y `/es` 912 ms de mediana, con las mismas pasadas lentas.
+- Comparar las tareas largas de las pasadas rápidas y las lentas: empiezan en los mismos momentos, así que no explican la diferencia.
+
+**Causa probable:** el modelo de simulación de Lighthouse (Lantern) cuenta en algunas pasadas trabajo de JavaScript que en otras deja fuera. Aislarlo requiere trazas completas y queda fuera del alcance acordado.
 
 ### Excepción aceptada: LCP móvil de Libra y Selvática
 
