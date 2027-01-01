@@ -47,6 +47,14 @@ Its identity is fixed. Changes to the code must leave these as they are:
 
 **`app/[lang]` is a root layout.** It reads the language from the path, never from headers or the query string, so every page under it is prerendered. `dynamicParams = false` makes any other first segment a 404. Each translated folder generates only its own language, so `/en/proyectos/libra` is not a page (it redirects, section 4).
 
+**The language switcher keeps the reading position (2027-01-01).** The ES/EN links are plain links to the same page in the other language, so they work without JavaScript and in a new tab. On a normal click the switcher:
+
+1. Records where the reading line falls, a third of the way down the viewport: the path of child indices from `<main>` to the deepest block there, and how far through it (`lib/reading-anchor.ts`).
+2. Navigates with `scroll: false` and keeps the `#section`.
+3. Scrolls so that the same block sits at the same fraction. It corrects the position for a few frames while late content settles, and stops as soon as the visitor scrolls.
+
+Both languages render the same tree, so the path matches even though the texts have different lengths. Before this, every switch without a `#section` went to the top, from PR #25 on. Back and forward keep Next's own scroll restoration.
+
 **`global-not-found` (2026-11-14, PR #25).** With a dynamic segment as root layout there is no single layout for a 404, so `app/global-not-found.tsx` renders it as a full document. It cannot know the visitor's language and shows both. It needs `experimental.globalNotFound`, which is experimental in Next.js 16.4.5; the smoke test fails if those URLs stop answering 404 with `noindex`.
 
 ## 4. Migration from `?lang=`
